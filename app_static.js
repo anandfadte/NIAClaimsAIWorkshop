@@ -663,7 +663,7 @@
           <div class="exec-card p-5 space-y-2">
             <h3 class="text-lg font-bold text-slate-900">SVM (RBF Kernel) · Non-Linear Fraud Boundary</h3>
             <p class="text-[15px] text-slate-600">Gold star = ${esc(drv.hospital)} (${esc(drv.claim_id)}: ${drv.si_pct}% SI, ${drv.room_pct}% Room Cap) vs. curved SVM RBF boundary &amp; margin.</p>
-            <div id="svmPlot" class="w-full h-[295px]"></div>
+            <div id="svmPlot" class="w-full h-[305px]"></div>
           </div>
           <div class="exec-card p-5 space-y-2">
             <div class="flex items-center justify-between flex-wrap gap-2">
@@ -676,18 +676,20 @@
               <button id="gdZeroBtn" class="px-2.5 py-1 border border-slate-300 rounded text-xs font-semibold">Epoch 0</button>
               <button id="gdTrainBtn" class="px-2.5 py-1 border border-emerald-400 text-emerald-700 rounded text-xs font-semibold">Train (25)</button>
             </div>
-            <div id="gdPlot" class="w-full h-[250px]"></div>
+            <div id="gdPlot" class="w-full h-[265px]"></div>
           </div>
         </div>`;
 
       Plotly.newPlot(
         "gbPlot",
         [{ x: ml.gb_stages.map((s) => s.stage), y: ml.gb_stages.map((s) => s.risk_pct), mode: "lines+markers+text", text: ml.gb_stages.map((s) => s.risk_pct + "%"), textposition: "top center", line: { color: "#2563EB", width: 3 }, marker: { size: 8, color: "#1D4ED8" } }],
-        { title: `${drv.claim_id}: Risk Refinement Across Boosting Rounds`, paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 48, r: 20, t: 38, b: 32 }, yaxis: { range: [0, 115], title: "Review / Fraud Risk (%)", gridcolor: "#E2E8F0" } },
+        { title: { text: `${drv.claim_id}: Risk Refinement Across Boosting Rounds`, font: { size: 13 } }, paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 48, r: 20, t: 38, b: 32 }, yaxis: { range: [0, 115], title: "Review / Fraud Risk (%)", gridcolor: "#E2E8F0" } },
         { responsive: true, displayModeBar: false }
       );
 
       const surf = BUNDLE.svm_surface_shared;
+      const starPosSvm = ml.claim_x < 24 ? "top right" : ml.claim_x > 76 ? "top left" : "top center";
+      const starPosGd = ml.claim_x > 76 ? "top left" : "top right";
       Plotly.newPlot(
         "svmPlot",
         [
@@ -696,9 +698,9 @@
           { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, showscale: false, hoverinfo: "skip", contours: { coloring: "none", start: 50, end: 50, size: 10 }, line: { color: "#1E3A8A", width: 2.5 }, name: "RBF Boundary" },
           { type: "scatter", mode: "markers", name: "Clean Claims", x: surf.sample_clean_x, y: surf.sample_clean_y, marker: { color: "#059669", size: 7 } },
           { type: "scatter", mode: "markers", name: "Risk / Review", x: surf.sample_risk_x, y: surf.sample_risk_y, marker: { color: "#DC2626", size: 7, symbol: "x" } },
-          { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_y], text: ["THIS CLAIM"], textposition: "top center", marker: { color: "#F59E0B", size: 16, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
+          { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_y], text: ["THIS CLAIM"], textposition: starPosSvm, marker: { color: "#F59E0B", size: 16, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
         ],
-        { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 54, r: 20, t: 46, b: 46 }, xaxis: { title: "Claim Amount (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Room Rent (% of Policy Cap)", range: [-6, 172], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.15, x: 0.5, xanchor: "center" } },
+        { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 54, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim Amount (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Room Rent (% of Policy Cap)", range: [-6, 172], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } } },
         { responsive: true, displayModeBar: false }
       );
 
@@ -711,9 +713,9 @@
             { type: "scatter", mode: "markers", name: "Approve", x: gd.x_clean_x, y: gd.x_clean_y, marker: { color: "#059669", size: 8 } },
             { type: "scatter", mode: "markers", name: "Flag / Deny", x: gd.x_risk_x, y: gd.x_risk_y, marker: { color: "#DC2626", size: 8, symbol: "x" } },
             { type: "scatter", mode: "lines", name: "Linear Boundary", x: gd.x0_line, y: gd.x1_line, line: { color: "#2563EB", width: 3 } },
-            { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_prior], text: ["THIS CLAIM"], textposition: "top right", marker: { color: "#F59E0B", size: 15, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
+            { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_prior], text: ["THIS CLAIM"], textposition: starPosGd, marker: { color: "#F59E0B", size: 15, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
           ],
-          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 44, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.18, x: 0.5, xanchor: "center" } },
+          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } } },
           { responsive: true, displayModeBar: false }
         );
       };

@@ -225,9 +225,10 @@ def _generate_training_corpus(n_samples: int = 750, seed: int = 42) -> pd.DataFr
         tenure = float(rng.choice([1, 2, 3, 4, 5, 6, 7]))
 
         if case_type == "clean":
+            is_daycare = rng.random() < 0.22
             claimed = float(rng.uniform(0.06, 0.35) * sum_insured)
-            room_rent = float(rng.uniform(0.6, 0.98) * room_limit)
-            los = int(rng.integers(2, 6))
+            room_rent = 0.0 if is_daycare else float(rng.uniform(0.6, 0.98) * room_limit)
+            los = 1 if is_daycare else int(rng.integers(2, 6))
             prior_90d = 0
             missing = 0
             ped_active = 0

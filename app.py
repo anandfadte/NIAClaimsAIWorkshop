@@ -401,14 +401,14 @@ def main_page() -> None:
         return ClaimRecord(
             claim_id=str(in_id.value or "CLM-DEMO"),
             hospital_name=str(in_hosp.value or "Hospital"),
-            claimed_amount_inr=float(in_amt.value or 0),
-            sum_insured_inr=float(in_si.value or 500_000),
-            room_rent_per_day=float(in_room.value or 5000),
-            room_limit_per_day=float(in_limit.value or 5000),
-            policy_tenure_years=float(in_tenure.value or 1),
-            prior_claims_90d=int(in_prior.value or 0),
-            missing_fields_count=int(in_missing.value or 0),
-            bill_tamper_score=float(in_tamper.value or 0.0),
+            claimed_amount_inr=float(0 if in_amt.value is None else in_amt.value),
+            sum_insured_inr=float(500_000 if in_si.value is None else in_si.value),
+            room_rent_per_day=float(5000 if in_room.value is None else in_room.value),
+            room_limit_per_day=float(5000 if in_limit.value is None else in_limit.value),
+            policy_tenure_years=float(1 if in_tenure.value is None else in_tenure.value),
+            prior_claims_90d=int(0 if in_prior.value is None else in_prior.value),
+            missing_fields_count=int(0 if in_missing.value is None else in_missing.value),
+            bill_tamper_score=float(0.0 if in_tamper.value is None else in_tamper.value),
             clinical_notes=str(in_notes.value or ""),
             expected_outcome=str(in_expected.value or ""),
         )
@@ -668,7 +668,7 @@ def main_page() -> None:
                     )
                     fig_gb.update_layout(
                         **_plotly_consulting_layout(
-                            title=f"{drv['claim_id']}: Risk Refinement Across Boosting Rounds",
+                            title=dict(text=f"{drv['claim_id']}: Risk Refinement Across Boosting Rounds", font=dict(size=13)),
                             height=210,
                             yaxis=dict(range=[0, 115], title="Review / Fraud Risk (%)", gridcolor="#E2E8F0"),
                         )
@@ -738,6 +738,7 @@ def main_page() -> None:
                             marker=dict(color="#DC2626", size=7, symbol="x"),
                         )
                     )
+                    star_pos_svm = "top right" if surf["claim_x"] < 24 else ("top left" if surf["claim_x"] > 76 else "top center")
                     fig_svm.add_trace(
                         go.Scatter(
                             x=[surf["claim_x"]],
@@ -745,17 +746,17 @@ def main_page() -> None:
                             mode="markers+text",
                             name="THIS CLAIM",
                             text=["THIS CLAIM"],
-                            textposition="top center",
+                            textposition=star_pos_svm,
                             marker=dict(color="#F59E0B", size=16, symbol="star", line=dict(color="#0F172A", width=1.5)),
                         )
                     )
                     fig_svm.update_layout(
                         **_plotly_consulting_layout(
-                            height=295,
-                            margin=dict(l=54, r=20, t=46, b=46),
+                            height=305,
+                            margin=dict(l=54, r=20, t=58, b=46),
                             xaxis=dict(title="Claim Amount (% of Sum Insured)", range=[0, 100], gridcolor="#E2E8F0"),
                             yaxis=dict(title="Room Rent (% of Policy Cap)", range=[-6, 172], gridcolor="#E2E8F0"),
-                            legend=dict(orientation="h", y=1.15, x=0.5, xanchor="center"),
+                            legend=dict(orientation="h", y=1.04, yanchor="bottom", x=0.5, xanchor="center", font=dict(size=10.5)),
                         )
                     )
                     ui.plotly(fig_svm).classes("w-full")
@@ -809,6 +810,7 @@ def main_page() -> None:
                                 line=dict(color="#2563EB", width=3),
                             )
                         )
+                        star_pos_gd = "top left" if surf["claim_x"] > 76 else "top right"
                         fig_gd.add_trace(
                             go.Scatter(
                                 x=[surf["claim_x"]],
@@ -816,17 +818,17 @@ def main_page() -> None:
                                 mode="markers+text",
                                 name="THIS CLAIM",
                                 text=["THIS CLAIM"],
-                                textposition="top right",
+                                textposition=star_pos_gd,
                                 marker=dict(color="#F59E0B", size=15, symbol="star", line=dict(color="#0F172A", width=1.5)),
                             )
                         )
                         fig_gd.update_layout(
                             **_plotly_consulting_layout(
-                                height=250,
-                                margin=dict(l=50, r=20, t=44, b=46),
+                                height=265,
+                                margin=dict(l=50, r=20, t=58, b=46),
                                 xaxis=dict(title="Claim (% of Sum Insured)", range=[0, 100], gridcolor="#E2E8F0"),
                                 yaxis=dict(title="Prior Claims (90d)", range=[-0.3, 4.5], gridcolor="#E2E8F0"),
-                                legend=dict(orientation="h", y=1.18, x=0.5, xanchor="center"),
+                                legend=dict(orientation="h", y=1.04, yanchor="bottom", x=0.5, xanchor="center", font=dict(size=10.5)),
                             )
                         )
                         gd_plot_box.clear()
