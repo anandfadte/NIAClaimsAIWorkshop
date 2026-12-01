@@ -1,0 +1,12 @@
+CLAIM_ID: CLM-IND-2026-7204
+PATIENT: Raghavan Nair | Age: 52 | Gender: M | City: Kochi (Tier 1)
+POLICY: National Mediclaim Plus | Sum Insured: Rs 5,00,000 | Tenure: 3 Years
+HOSPITAL: Kottakkal Arya Vaidya Sala Hospital, Kochi (NABH AYUSH)
+ROOM_RENT: Rs 3,500/day (Policy Limit: Rs 5,000/day) | LOS: 10 Days
+CLAIMED_AMOUNT: Rs 64,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+52M admitted for 10 days inpatient Panchakarma & Ayurvedic management of severe lumbar radiculopathy (ICD M54.1) with MRI L4-L5 disc prolapse.
+NABH-accredited AYUSH hospital, registered BAMS physician, daily IPD vitals and treatment chart attached.
+No history of diabetes or hypertension. Bill and hospital seal verified.

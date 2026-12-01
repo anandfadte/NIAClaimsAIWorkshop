@@ -1,0 +1,5 @@
+nicegui>=4.1.0
+pandas>=3.0.0
+numpy>=2.0.0
+scikit-learn>=1.8.0
+plotly>=7.0.0

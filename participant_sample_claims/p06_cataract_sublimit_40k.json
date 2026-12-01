@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-IND-2026-7630",
+  "patient_name": "Subramanian Iyer",
+  "patient_age": 68,
+  "gender": "M",
+  "city_tier": "Tier 1 (Chennai)",
+  "hospital_name": "Sankara Nethralaya, Chennai (Network - Tier 1)",
+  "policy_type": "Senior Citizen Red Carpet",
+  "sum_insured_inr": 500000,
+  "policy_tenure_years": 4,
+  "claimed_amount_inr": 92000,
+  "room_rent_per_day": 0,
+  "room_limit_per_day": 5000,
+  "length_of_stay": 1,
+  "prior_claims_90d": 0,
+  "icd_code_submitted": "H25.1",
+  "clinical_notes": "68M daycare right-eye phacoemulsification (ICD H25.1) complicated intra-operatively by posterior capsular rupture requiring emergency anterior vitrectomy and retinal repair (ICD H33.0). Conflicting clauses: Clause 4.5 caps cataract at Rs 40,000/eye, whereas emergency retinal complication is covered up to Sum Insured Rs 5,00,000.",
+  "bill_tamper_score": 0.04,
+  "missing_fields_count": 0
+}

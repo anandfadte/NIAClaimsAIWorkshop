@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-IND-2026-7101",
+  "patient_name": "Rhea Deshpande",
+  "patient_age": 29,
+  "gender": "F",
+  "city_tier": "Tier 1 (Bengaluru)",
+  "hospital_name": "Cloudnine Hospital, Bengaluru (Network - Tier 1)",
+  "policy_type": "Family Shield Gold",
+  "sum_insured_inr": 500000,
+  "policy_tenure_years": 1,
+  "claimed_amount_inr": 185000,
+  "room_rent_per_day": 6500,
+  "room_limit_per_day": 5000,
+  "length_of_stay": 3,
+  "prior_claims_90d": 0,
+  "icd_code_submitted": "O00.1",
+  "clinical_notes": "29F admitted via ER with acute lower abdominal pain and hypotension. USG confirmed ruptured ectopic pregnancy. Emergency laparoscopic salpingectomy performed. Not a normal delivery or elective maternity admission. Policy in month 11 (2-year maternity waiting period active, emergency life-saving complication).",
+  "bill_tamper_score": 0.08,
+  "missing_fields_count": 0
+}

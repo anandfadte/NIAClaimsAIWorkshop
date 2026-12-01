@@ -1,0 +1,13 @@
+CLAIM_ID: CLM-IND-2026-6104
+PATIENT: Tarun Bose | Age: 57 | Gender: M | City: Kolkata (Tier 2)
+POLICY: Oriental Health Shield | Sum Insured: Rs 5,00,000 | Tenure: 2 Years
+HOSPITAL: Peerless Hospital, Kolkata (Network - Tier 2)
+ROOM_RENT: Rs 6,000/day (Policy Limit: Rs 5,000/day) | LOS: 6 Days
+CLAIMED_AMOUNT: Rs 2,75,000
+PRIOR_CLAIMS_90D: 1
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+57M admitted with unstable angina, managed with coronary angiography and single-vessel stenting.
+Missing mandatory clinical documents: Coronary Angiography CD/video, Drug-Eluting Stent (DES) barcode sticker, and itemized pharmacy breakup are missing from TPA upload.
+Room category selected exceeds Rs 5,000/day policy cap.
+Billing Check: Hospital stamp clear, no invoice tampering detected.

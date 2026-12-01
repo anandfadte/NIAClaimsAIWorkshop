@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-IND-2026-5088",
+  "patient_name": "Deepak Joshi",
+  "patient_age": 61,
+  "gender": "M",
+  "city_tier": "Tier 3 (Nagpur)",
+  "hospital_name": "Jeevan Jyoti Nursing Home, Nagpur",
+  "policy_type": "Family Floater Health",
+  "sum_insured_inr": 300000,
+  "policy_tenure_years": 2,
+  "claimed_amount_inr": 265000,
+  "room_rent_per_day": 4000,
+  "room_limit_per_day": 3000,
+  "length_of_stay": 8,
+  "prior_claims_90d": 4,
+  "icd_code_submitted": "I63.9",
+  "clinical_notes": "Patient c/o tez bukhar and generalized weakness. 4 repeat short admissions in last 85 days at same facility (split billing pattern across Day -72, Day -48, Day -21, Day 0). Pharmacy invoice shows font mismatch and duplicate batch numbers.",
+  "bill_tamper_score": 0.89,
+  "missing_fields_count": 3
+}

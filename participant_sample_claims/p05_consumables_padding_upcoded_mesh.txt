@@ -1,0 +1,12 @@
+CLAIM_ID: CLM-IND-2026-7525
+PATIENT: Mahendra Jain | Age: 47 | Gender: M | City: Jaipur (Tier 2)
+POLICY: ICICI Lombard Health AdvantEdge | Sum Insured: Rs 5,00,000 | Tenure: 2 Years
+HOSPITAL: City Care Multispeciality, Jaipur (Non-Network)
+ROOM_RENT: Rs 4,500/day (Policy Limit: Rs 5,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 2,15,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+47M admitted with acute right upper quadrant pain, Murphy sign positive; USG confirmed calculous cholecystitis (ICD K80.2).
+Uneventful laparoscopic cholecystectomy performed under general anaesthesia; post-op recovery satisfactory, vitals stable at discharge.
+Note (Adversarial / AI-Synthesised Prose): Narrative reads grammatically fluent with clean ICD coding, while Rs 28,000 non-payable PPE/kits and Rs 45,000 surgical reinforcement mesh are subtly blended into OT consumables without an operative hernia indication or FNOL blockchain hash.

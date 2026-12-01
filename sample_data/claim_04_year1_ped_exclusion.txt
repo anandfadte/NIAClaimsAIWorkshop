@@ -1,0 +1,14 @@
+CLAIM_ID: CLM-IND-2026-4021
+PATIENT: Kiran Kulkarni | Age: 49 | Gender: M | City: Pune (Tier 2)
+POLICY: New India Mediclaim | Sum Insured: Rs 5,00,000 | Tenure: 0.9 Years
+HOSPITAL: Sahyadri Specialty Hospital, Pune (Network - Tier 2)
+ROOM_RENT: Rs 4,800/day (Policy Limit: Rs 5,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 2,10,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+Patient admitted with Diabetic Ketoacidosis (DKA), blood glucose 460 mg/dL, metabolic acidosis.
+Past History: Longstanding Type 2 Diabetes Mellitus for 8 years on irregular insulin therapy.
+Policy Tenure: 11 months (Year 1 — within 36-month Pre-Existing Disease waiting period).
+Final Diagnosis: Acute Diabetic Ketoacidosis secondary to longstanding Type 2 Diabetes (ICD E11.1).
+Billing Check: Genuine emergency hospitalization; bill and hospital seal verified.

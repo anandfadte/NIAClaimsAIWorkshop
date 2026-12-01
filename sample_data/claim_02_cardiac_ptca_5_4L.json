@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-IND-2026-2089",
+  "patient_name": "Meenakshi Iyer",
+  "patient_age": 58,
+  "gender": "F",
+  "city_tier": "Tier 1 (Mumbai)",
+  "hospital_name": "Fortis Mulund, Mumbai",
+  "policy_type": "HDFC Ergo Optima Secure",
+  "sum_insured_inr": 1000000,
+  "policy_tenure_years": 6,
+  "claimed_amount_inr": 540000,
+  "room_rent_per_day": 14000,
+  "room_limit_per_day": 10000,
+  "length_of_stay": 5,
+  "prior_claims_90d": 0,
+  "icd_code_submitted": "I21.9",
+  "clinical_notes": "58F presented with acute retrosternal chest pain radiating to left arm for 3 hours, diaphoresis, ECG ST-elevation in anterior leads, Troponin-I elevated. Coronary Angiography (CAG) revealed 90% proximal LAD stenosis. Primary PTCA with 1 drug-eluting stent (DES) deployed successfully. No history of prior cardiac surgery. Patient discharged hemodynamically stable.",
+  "bill_tamper_score": 0.06,
+  "missing_fields_count": 0
+}

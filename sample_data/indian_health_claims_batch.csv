@@ -1,0 +1,31 @@
+claim_id,patient_name,patient_age,gender,city_tier,hospital_name,sum_insured_inr,policy_tenure_years,claimed_amount_inr,room_rent_per_day,room_limit_per_day,length_of_stay,prior_claims_90d,icd_code,diagnosis_text,missing_fields_count,bill_tamper_score,true_outcome,case_category
+CLM-1001,Rajesh Sharma,44,M,Tier 1,Apollo Pune,1000000,4,78500,7500,10000,4,0,A90,"Acute Dengue fever NS1+; h/o Type 2 Diabetes well controlled on Metformin",0,0.04,Approve,PED False Positive
+CLM-1002,Meenakshi Iyer,58,F,Tier 1,Fortis Mumbai,1000000,6,540000,14000,10000,5,0,I21.9,"Acute MI primary PTCA with 1 DES stent; no h/o prior cardiac surgery",0,0.06,Query_or_Review,IRDAI >5L + Room Cap
+CLM-1003,Suresh Patil,52,M,Tier 2,Sai Krupa Nashik,500000,3,148000,4500,5000,4,1,M17.0,"Patient c/o ghutne mein dard (knee ka dard); implant billed without surgery; font mismatch on bill",0,0.82,Deny,Hinglish + Upcoding Tamper
+CLM-1004,Ananya Deshmukh,31,F,Tier 1,Manipal Bengaluru,800000,3,62000,6000,8000,3,0,K35.8,"Laparoscopic appendectomy uncomplicated; no history of diabetes or hypertension",0,0.03,Approve,Clean STP
+CLM-1005,Vikram Malhotra,63,M,Tier 1,Max Saket Delhi,1500000,5,390000,12000,15000,6,0,C50.9,"Chemotherapy cycle 3 at network oncology centre; pre-auth approved under Clause 3.1",0,0.05,Approve,Clean Oncology
+CLM-1006,Kiran Kulkarni,49,M,Tier 2,Sahyadri Pune,500000,1,210000,4800,5000,4,0,E11.9,"Diabetic ketoacidosis emergency; longstanding Type 2 DM; policy tenure 11 months (PED waiting period)",0,0.05,Deny,Year-1 PED Exclusion
+CLM-1007,Priya Nair,29,F,Tier 1,Aster Kochi,500000,3,48000,4500,5000,2,0,O80,"Normal delivery covered under maternity rider; waiting period completed",0,0.04,Approve,Clean STP
+CLM-1008,Ramesh Agarwal,56,M,Tier 2,Apex Jaipur,500000,2,320000,6500,5000,7,2,J18.9,"Community acquired pneumonia; 2 prior claims in 60 days; missing discharge lab reports",3,0.45,Query_or_Review,Missing Fields + High Ratio
+CLM-1009,Sunita Verma,41,F,Tier 2,Medanta Lucknow,1000000,4,95000,6000,10000,3,0,K80.2,"Laparoscopic cholecystectomy; past h/o mild asthma not related to gallstones",0,0.05,Approve,PED False Positive
+CLM-1010,Arjun Reddy,37,M,Tier 1,KIMS Hyderabad,700000,3,145000,6500,7000,4,0,S82.2,"Tibial shaft fracture ORIF after road accident; police MLC attached",0,0.06,Approve,Clean Accident
+CLM-1011,Deepak Joshi,61,M,Tier 3,Jeevan Jyoti Nagpur,300000,2,265000,4000,3000,8,4,I63.9,"Tez bukhar + weakness; 4 repeat admissions in 90d; bill font mismatch on pharmacy",3,0.89,Deny,Temporal Fraud + Tampering
+CLM-1012,Kavita Menon,34,F,Tier 1,Kokilaben Mumbai,1000000,5,112000,8500,10000,3,0,N20.0,"Ureteroscopy + DJ stenting for renal calculus; no h/o chronic kidney disease",0,0.04,Approve,Negation Handling
+CLM-1013,Mohammed Farooq,47,M,Tier 2,Care Hospital Bhopal,500000,3,415000,7500,5000,6,1,I25.1,"CABG bypass surgery; room rent exceeds cap; critical illness review required",1,0.09,Query_or_Review,Room Cap + High Value
+CLM-1014,Neha Gupta,26,F,Tier 1,Artemis Gurugram,600000,2,54000,5000,6000,2,0,A09,"Acute gastroenteritis severe dehydration IV antibiotics; clean bill",0,0.02,Approve,Clean STP
+CLM-1015,Harish Chandra,68,M,Tier 2,Ruby Hall Pune,1000000,7,610000,9000,10000,7,0,M17.1,"Bilateral Total Knee Replacement; claim exceeds Rs 5L IRDAI HITL threshold",0,0.05,Query_or_Review,IRDAI >5L Mandatory HITL
+CLM-1016,Pooja Sen,39,F,Tier 1,AMRI Kolkata,500000,4,72000,4500,5000,3,0,D25.9,"Laparoscopic myomectomy; all pre-auth docs verified",0,0.03,Approve,Clean STP
+CLM-1017,Manoj Tiwari,45,M,Tier 3,Shree Hospital Patna,400000,3,132000,3800,4000,4,0,J45.9,"Saans phoolna + nebulization; tampered doctor seal & inflated ICU drugs",0,0.86,Deny,Hinglish + Seal Tampering
+CLM-1018,Sneha Kulkarni,50,F,Tier 1,Jupiter Thane,1000000,5,168000,9000,10000,4,0,H25.9,"Phacoemulsification cataract both eyes; within sub-limit; no h/o diabetes retinopathy",0,0.04,Approve,Negation Handling
+CLM-1019,Gaurav Bansal,42,M,Tier 2,Fortis Mohali,500000,2,135000,6800,5000,4,0,K40.9,"Inguinal hernia mesh repair; room rent Rs 6800 vs Rs 5000 cap proportionate deduction",1,0.08,Query_or_Review,Room Rent Deduction
+CLM-1020,Lakshmi Narayanan,55,F,Tier 1,MIOT Chennai,1200000,6,290000,9500,12000,5,0,I48.9,"Atrial fibrillation ablation; past h/o hypothyroidism controlled; unrelated",0,0.05,Approve,PED False Positive
+CLM-1021,Rohit Chauhan,33,M,Tier 2,Kailash Noida,500000,3,195000,4800,5000,4,1,S72.0,"Femur fracture billed twice across overlapping dates; duplicate pharmacy invoices",0,0.91,Deny,Duplicate Billing Fraud
+CLM-1022,Aarti Singh,46,F,Tier 1,Nanavati Mumbai,800000,4,88000,7000,8000,3,0,N80.0,"Endometriosis laparoscopy; no missing fields; clean discharge summary",0,0.03,Approve,Clean STP
+CLM-1023,Prakash Rao,59,M,Tier 2,Manipal Vijayawada,500000,3,245000,5500,5000,6,1,J96.0,"Respiratory failure ICU 3 days; discharge summary missing arterial blood gas report",2,0.12,Query_or_Review,Missing Clinical Docs
+CLM-1024,Divya Krishnan,28,F,Tier 1,Cloudnine Bengaluru,600000,3,59000,5500,6000,2,0,A90,"Dengue fever thrombocytopenia; no history of chronic illness",0,0.03,Approve,Clean STP
+CLM-1025,Sanjay Yadav,51,M,Tier 3,City Care Varanasi,300000,3,115000,2800,3000,4,0,M54.5,"Kamar dard (low back pain) 4d stay; conservative physiotherapy only; upcoded spine surgery",0,0.79,Deny,Hinglish Upcoding Fraud
+CLM-1026,Meera Parekh,64,F,Tier 1,Zydus Ahmedabad,1000000,8,525000,9500,10000,6,0,C34.9,"Lung carcinoma targeted therapy + biopsy; IRDAI >5L & critical illness HITL",0,0.04,Query_or_Review,IRDAI >5L Critical Illness
+CLM-1027,Nitin Deshpande,38,M,Tier 2,Orange City Nagpur,500000,4,66000,4000,5000,3,0,K81.0,"Acute cholecystitis medical management; h/o mild hypertension unrelated",0,0.05,Approve,PED False Positive
+CLM-1028,Shalini Kapoor,43,F,Tier 1,Sir Ganga Ram Delhi,1000000,5,154000,8500,10000,4,0,E05.9,"Thyroidectomy; clean itemized bill; all docs complete",0,0.03,Approve,Clean STP
+CLM-1029,Tarun Bose,57,M,Tier 2,Peerless Kolkata,500000,2,275000,6000,5000,7,2,I20.0,"Unstable angina; 2 recent hospitalizations; missing angiography CD & stent sticker",3,0.52,Query_or_Review,Missing Stent Proof
+CLM-1030,Vivek Kulkarni,35,M,Tier 1,Deenanath Pune,750000,4,82000,6000,7500,3,0,S52.5,"Radius fracture fixation; clean accident claim; verified hospital stamp",0,0.02,Approve,Clean STP

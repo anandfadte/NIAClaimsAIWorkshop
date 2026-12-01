@@ -1,0 +1,13 @@
+CLAIM_ID: CLM-IND-2026-3117
+PATIENT: Suresh Patil | Age: 52 | Gender: M | City: Nashik (Tier 2)
+POLICY: New India Assurance Mediclaim | Sum Insured: Rs 5,00,000 | Tenure: 3 Years
+HOSPITAL: Sai Krupa Specialty Hospital, Nashik (Tier 2)
+ROOM_RENT: Rs 4,500/day (Policy Limit: Rs 5,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 1,48,000
+PRIOR_CLAIMS_90D: 1
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+Patient c/o ghutne mein dard (knee ka dard) x 6 months, difficulty walking.
+Advised conservative physiotherapy + diagnostic arthroscopy only.
+However, hospital billed high-value TKR implant kit despite conservative arthroscopy only (upcoded implant charges in free-text bill).
+Bill scan shows font mismatch on pharmacy subtotal line and blurred hospital stamp.

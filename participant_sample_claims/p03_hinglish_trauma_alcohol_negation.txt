@@ -1,0 +1,13 @@
+CLAIM_ID: CLM-IND-2026-7312
+PATIENT: Rohan Kulkarni | Age: 34 | Gender: M | City: Pune (Tier 1)
+POLICY: Bajaj Allianz Health Guard | Sum Insured: Rs 7,00,000 | Tenure: 3 Years
+HOSPITAL: Deenanath Mangeshkar Hospital, Pune (Network - Tier 1)
+ROOM_RENT: Rs 5,000/day (Policy Limit: Rs 7,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 1,42,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+Patient ko bike skid ke baad left clavicle aur tibia fracture hua.
+Casualty note: 'No smell of alcohol; breath analyzer negative; no h/o intoxication.'
+ORIF plating done under spinal anaesthesia. Patient non-alcoholic, non-smoker.
+Police MLC copy and X-ray films attached; no invoice tampering detected.

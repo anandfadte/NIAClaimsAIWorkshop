@@ -1,0 +1,15 @@
+CLAIM_ID: CLM-IND-2026-1042
+PATIENT: Rajesh Sharma | Age: 44 | Gender: M | City: Pune (Tier 1)
+POLICY: Star Health Comprehensive | Sum Insured: Rs 10,00,000 | Tenure: 4 Years
+HOSPITAL: Apollo Jehangir Hospital, Pune (Network - Tier 1)
+ROOM_RENT: Rs 7,500/day (Policy Limit: Rs 10,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 78,500
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+Patient admitted with high-grade fever (103 F) for 4 days, severe body ache, and retro-orbital pain.
+NS1 Antigen positive; Platelet count dropped to 38,000/uL on Day 2, recovered to 1,15,000/uL by Day 4 after IV fluids and supportive management.
+Past History: Known case of Type 2 Diabetes Mellitus for 3 years (on oral Metformin, well controlled). No history of cardiac disease or hypertension.
+Final Diagnosis: Acute Dengue Fever without hemorrhagic complications.
+Procedures: Supportive medical management, daily CBC monitoring, IV hydration.
+Billing Check: Standard itemized tariff verified; hospital seal and doctor registration number valid.

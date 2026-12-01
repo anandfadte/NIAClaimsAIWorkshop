@@ -1,0 +1,20 @@
+{
+  "claim_id": "CLM-IND-2026-7419",
+  "patient_name": "Sulochana Rao",
+  "patient_age": 61,
+  "gender": "F",
+  "city_tier": "Tier 1 (Mumbai)",
+  "hospital_name": "Tata Memorial Hospital, Mumbai (Network - Tier 1)",
+  "policy_type": "Care Supreme Oncology",
+  "sum_insured_inr": 1500000,
+  "policy_tenure_years": 5,
+  "claimed_amount_inr": 620000,
+  "room_rent_per_day": 8000,
+  "room_limit_per_day": 10000,
+  "length_of_stay": 1,
+  "prior_claims_90d": 2,
+  "icd_code_submitted": "C34.9",
+  "clinical_notes": "61F Stage IIIB NSCLC receiving Cycle 3 targeted immunotherapy / chemotherapy (6-hour daycare infusion, <24h stay). PD-L1 expression 1% (borderline off-label biomarker ambiguity vs standard protocol). Biopsy attached; missing pharmacy batch sticker for immunotherapy vial.",
+  "bill_tamper_score": 0.07,
+  "missing_fields_count": 1
+}
