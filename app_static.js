@@ -335,6 +335,7 @@
         claim_id: c.claim_id,
         claimed_inr: formatINR(c.claimed_amount_inr),
         si_pct: siPct,
+        room_pct: Number(Math.min((c.room_rent_per_day / Math.max(c.room_limit_per_day, 1)) * 100, 165).toFixed(1)),
         room_txt: roomTxt,
         tenure: `${c.policy_tenure_years} Yrs`,
         prior_90d: c.prior_claims_90d,
@@ -342,7 +343,8 @@
         final_risk: mlPred === "Approve" ? 2 : 93,
       },
       claim_x: siPct,
-      claim_y: c.prior_claims_90d,
+      claim_y: Number(Math.min((c.room_rent_per_day / Math.max(c.room_limit_per_day, 1)) * 100, 165).toFixed(1)),
+      claim_prior: c.prior_claims_90d,
     };
 
     const tl = [];
@@ -660,8 +662,8 @@
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
           <div class="exec-card p-5 space-y-2">
             <h3 class="text-lg font-bold text-slate-900">SVM (RBF Kernel) · Non-Linear Fraud Boundary</h3>
-            <p class="text-[15px] text-slate-600">Gold star = ${esc(drv.hospital)} (${esc(drv.claim_id)}: ${drv.si_pct}% SI, ${drv.prior_90d} prior) on the RBF risk surface.</p>
-            <div id="svmPlot" class="w-full h-[275px]"></div>
+            <p class="text-[15px] text-slate-600">Gold star = ${esc(drv.hospital)} (${esc(drv.claim_id)}: ${drv.si_pct}% SI, ${drv.room_pct}% Room Cap) vs. curved SVM RBF boundary &amp; margin.</p>
+            <div id="svmPlot" class="w-full h-[295px]"></div>
           </div>
           <div class="exec-card p-5 space-y-2">
             <div class="flex items-center justify-between flex-wrap gap-2">
@@ -674,7 +676,7 @@
               <button id="gdZeroBtn" class="px-2.5 py-1 border border-slate-300 rounded text-xs font-semibold">Epoch 0</button>
               <button id="gdTrainBtn" class="px-2.5 py-1 border border-emerald-400 text-emerald-700 rounded text-xs font-semibold">Train (25)</button>
             </div>
-            <div id="gdPlot" class="w-full h-[230px]"></div>
+            <div id="gdPlot" class="w-full h-[250px]"></div>
           </div>
         </div>`;
 
@@ -689,12 +691,14 @@
       Plotly.newPlot(
         "svmPlot",
         [
-          { type: "contour", x: surf.x_pct, y: surf.y_prior, z: surf.z_risk, colorscale: [[0, "#DBEAFE"], [0.5, "#EDE9FE"], [1, "#FECACA"]], opacity: 0.9, showscale: false, contours: { coloring: "heatmap" } },
+          { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, colorscale: [[0, "#DBEAFE"], [0.5, "#F8FAFC"], [1, "#FEE2E2"]], opacity: 0.9, showscale: false, hoverinfo: "skip", contours: { coloring: "heatmap", showlines: false } },
+          { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, showscale: false, hoverinfo: "skip", contours: { coloring: "none", start: 35, end: 65, size: 30 }, line: { color: "#64748B", width: 1.2, dash: "dot" }, name: "SVM Margin" },
+          { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, showscale: false, hoverinfo: "skip", contours: { coloring: "none", start: 50, end: 50, size: 10 }, line: { color: "#1E3A8A", width: 2.5 }, name: "RBF Boundary" },
           { type: "scatter", mode: "markers", name: "Clean Claims", x: surf.sample_clean_x, y: surf.sample_clean_y, marker: { color: "#059669", size: 7 } },
-          { type: "scatter", mode: "markers", name: "Risk / Fraud", x: surf.sample_risk_x, y: surf.sample_risk_y, marker: { color: "#DC2626", size: 7, symbol: "x" } },
+          { type: "scatter", mode: "markers", name: "Risk / Review", x: surf.sample_risk_x, y: surf.sample_risk_y, marker: { color: "#DC2626", size: 7, symbol: "x" } },
           { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_y], text: ["THIS CLAIM"], textposition: "top center", marker: { color: "#F59E0B", size: 16, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
         ],
-        { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 48, r: 20, t: 20, b: 36 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.2, 4.3], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: -0.25 } },
+        { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 54, r: 20, t: 46, b: 46 }, xaxis: { title: "Claim Amount (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Room Rent (% of Policy Cap)", range: [-6, 172], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.15, x: 0.5, xanchor: "center" } },
         { responsive: true, displayModeBar: false }
       );
 
@@ -707,9 +711,9 @@
             { type: "scatter", mode: "markers", name: "Approve", x: gd.x_clean_x, y: gd.x_clean_y, marker: { color: "#059669", size: 8 } },
             { type: "scatter", mode: "markers", name: "Flag / Deny", x: gd.x_risk_x, y: gd.x_risk_y, marker: { color: "#DC2626", size: 8, symbol: "x" } },
             { type: "scatter", mode: "lines", name: "Linear Boundary", x: gd.x0_line, y: gd.x1_line, line: { color: "#2563EB", width: 3 } },
-            { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_y], text: ["THIS CLAIM"], textposition: "top right", marker: { color: "#F59E0B", size: 15, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
+            { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_prior], text: ["THIS CLAIM"], textposition: "top right", marker: { color: "#F59E0B", size: 15, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
           ],
-          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 48, r: 20, t: 16, b: 36 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: -0.28 } },
+          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 44, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.18, x: 0.5, xanchor: "center" } },
           { responsive: true, displayModeBar: false }
         );
       };

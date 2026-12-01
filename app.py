@@ -680,19 +680,44 @@ def main_page() -> None:
                 with ui.column().classes("exec-card p-5 gap-2"):
                     ui.label("SVM (RBF Kernel) · Non-Linear Fraud Boundary").classes("text-lg font-bold text-slate-900")
                     ui.label(
-                        f"Gold star = {drv['hospital']} ({drv['claim_id']}: {drv['si_pct']}% SI, {drv['prior_90d']} prior) on the RBF risk surface."
+                        f"Gold star = {drv['hospital']} ({drv['claim_id']}: {drv['si_pct']}% SI, {drv['room_pct']}% Room Cap) vs. curved SVM RBF boundary & margin."
                     ).classes("text-[15px] text-slate-600")
                     surf = ml_data["svm_surface"]
                     fig_svm = go.Figure()
                     fig_svm.add_trace(
                         go.Contour(
                             x=surf["x_pct"],
-                            y=surf["y_prior"],
+                            y=surf["y_room_pct"],
                             z=surf["z_risk"],
-                            colorscale=[[0, "#DBEAFE"], [0.5, "#EDE9FE"], [1, "#FECACA"]],
+                            colorscale=[[0, "#DBEAFE"], [0.5, "#F8FAFC"], [1, "#FEE2E2"]],
                             opacity=0.9,
                             showscale=False,
-                            contours=dict(coloring="heatmap"),
+                            hoverinfo="skip",
+                            contours=dict(coloring="heatmap", showlines=False),
+                        )
+                    )
+                    fig_svm.add_trace(
+                        go.Contour(
+                            x=surf["x_pct"],
+                            y=surf["y_room_pct"],
+                            z=surf["z_risk"],
+                            showscale=False,
+                            hoverinfo="skip",
+                            contours=dict(coloring="none", start=35, end=65, size=30),
+                            line=dict(color="#64748B", width=1.2, dash="dot"),
+                            name="SVM Margin",
+                        )
+                    )
+                    fig_svm.add_trace(
+                        go.Contour(
+                            x=surf["x_pct"],
+                            y=surf["y_room_pct"],
+                            z=surf["z_risk"],
+                            showscale=False,
+                            hoverinfo="skip",
+                            contours=dict(coloring="none", start=50, end=50, size=10),
+                            line=dict(color="#1E3A8A", width=2.5),
+                            name="RBF Decision Boundary",
                         )
                     )
                     fig_svm.add_trace(
@@ -709,7 +734,7 @@ def main_page() -> None:
                             x=surf["sample_risk_x"],
                             y=surf["sample_risk_y"],
                             mode="markers",
-                            name="Risk / Fraud Claims",
+                            name="Risk / Review",
                             marker=dict(color="#DC2626", size=7, symbol="x"),
                         )
                     )
@@ -726,10 +751,11 @@ def main_page() -> None:
                     )
                     fig_svm.update_layout(
                         **_plotly_consulting_layout(
-                            height=275,
+                            height=295,
+                            margin=dict(l=54, r=20, t=46, b=46),
                             xaxis=dict(title="Claim Amount (% of Sum Insured)", range=[0, 100], gridcolor="#E2E8F0"),
-                            yaxis=dict(title="Prior Claims (90d)", range=[-0.2, 4.3], gridcolor="#E2E8F0"),
-                            legend=dict(orientation="h", y=-0.25),
+                            yaxis=dict(title="Room Rent (% of Policy Cap)", range=[-6, 172], gridcolor="#E2E8F0"),
+                            legend=dict(orientation="h", y=1.15, x=0.5, xanchor="center"),
                         )
                     )
                     ui.plotly(fig_svm).classes("w-full")
@@ -786,7 +812,7 @@ def main_page() -> None:
                         fig_gd.add_trace(
                             go.Scatter(
                                 x=[surf["claim_x"]],
-                                y=[surf["claim_y"]],
+                                y=[surf["claim_prior"]],
                                 mode="markers+text",
                                 name="THIS CLAIM",
                                 text=["THIS CLAIM"],
@@ -796,10 +822,11 @@ def main_page() -> None:
                         )
                         fig_gd.update_layout(
                             **_plotly_consulting_layout(
-                                height=230,
+                                height=250,
+                                margin=dict(l=50, r=20, t=44, b=46),
                                 xaxis=dict(title="Claim (% of Sum Insured)", range=[0, 100], gridcolor="#E2E8F0"),
                                 yaxis=dict(title="Prior Claims (90d)", range=[-0.3, 4.5], gridcolor="#E2E8F0"),
-                                legend=dict(orientation="h", y=-0.28),
+                                legend=dict(orientation="h", y=1.18, x=0.5, xanchor="center"),
                             )
                         )
                         gd_plot_box.clear()

@@ -53,7 +53,7 @@ def main() -> None:
         if svm_surface_shared is None:
             svm_surface_shared = {
                 "x_pct": ml["svm_surface"]["x_pct"],
-                "y_prior": ml["svm_surface"]["y_prior"],
+                "y_room_pct": ml["svm_surface"]["y_room_pct"],
                 "z_risk": ml["svm_surface"]["z_risk"],
                 "sample_clean_x": ml["svm_surface"]["sample_clean_x"],
                 "sample_clean_y": ml["svm_surface"]["sample_clean_y"],
@@ -64,6 +64,7 @@ def main() -> None:
         ml_clean = {k: v for k, v in ml.items() if k != "svm_surface"}
         ml_clean["claim_x"] = ml["svm_surface"]["claim_x"]
         ml_clean["claim_y"] = ml["svm_surface"]["claim_y"]
+        ml_clean["claim_prior"] = ml["svm_surface"]["claim_prior"]
 
         ov_clean = []
         for item in ov:

@@ -343,13 +343,23 @@ class ClaimsAIEngine:
         self.svm_clf = SVC(kernel="rbf", probability=True, C=1.5, random_state=42)
         self.svm_clf.fit(x_tab, self.y_train)
 
-        # 2D SVM surface for visual boundary contour (Claim/SI ratio vs Prior 90d Claims)
+        # 2D SVM surface for visual boundary contour (Claim/SI ratio vs Room Rent/Cap ratio — both continuous!)
+        rng_2d = np.random.default_rng(11)
+        clean_2d = np.column_stack([rng_2d.uniform(0.05, 0.38, 45), rng_2d.uniform(0.0, 0.94, 45)])
+        risk_room_2d = np.column_stack([rng_2d.uniform(0.12, 0.88, 30), rng_2d.uniform(1.08, 1.65, 30)])
+        risk_high_2d = np.column_stack([rng_2d.uniform(0.46, 0.94, 25), rng_2d.uniform(0.20, 1.35, 25)])
+        x_2d_raw = np.vstack([clean_2d, risk_room_2d, risk_high_2d])
+        y_2d = np.array([0] * len(clean_2d) + [1] * (len(risk_room_2d) + len(risk_high_2d)))
+
         self.svm_2d_scaler = StandardScaler()
-        x_2d = self.svm_2d_scaler.fit_transform(df[["claim_to_si_ratio", "prior_claims_90d"]].values)
-        y_2d = (df["label"] != "Approve").astype(int).values
-        self.svm_2d = SVC(kernel="rbf", probability=True, C=2.0, gamma=1.2, random_state=42)
+        x_2d = self.svm_2d_scaler.fit_transform(x_2d_raw)
+        self.svm_2d = SVC(kernel="rbf", probability=True, C=3.0, gamma=1.4, random_state=42)
         self.svm_2d.fit(x_2d, y_2d)
-        self.df_train_2d = df[["claim_to_si_ratio", "prior_claims_90d", "label"]].copy()
+        self.df_train_2d = pd.DataFrame({
+            "claim_to_si_ratio": x_2d_raw[:, 0],
+            "room_excess_ratio": x_2d_raw[:, 1],
+            "is_risk": y_2d,
+        })
 
         # Era 2D: Gradient Boosting (XGBoost family sequential residual correction)
         self.gb_clf = GradientBoostingClassifier(
@@ -946,9 +956,9 @@ class ClaimsAIEngine:
         svm_p = self.svm_clf.predict_proba(x_tab)[0]
         svm_pred = classes[int(np.argmax(svm_p))]
 
-        # Build 2D RBF Contour grid for visual intuition
-        gx = np.linspace(0.02, 0.98, 35)
-        gy = np.linspace(-0.2, 4.3, 35)
+        # Build 2D RBF Contour grid (Claim % SI vs Room Rent % Cap)
+        gx = np.linspace(0.02, 0.98, 45)
+        gy = np.linspace(0.0, 1.70, 45)
         xx, yy = np.meshgrid(gx, gy)
         grid_pts = np.column_stack([xx.ravel(), yy.ravel()])
         zz = self.svm_2d.predict_proba(self.svm_2d_scaler.transform(grid_pts))[:, 1].reshape(xx.shape)
@@ -999,6 +1009,7 @@ class ClaimsAIEngine:
 
         gt = self.get_ground_truth(claim)
         exp = gt["expected_code"]
+        room_pct = round(min((claim.room_rent_per_day / max(claim.room_limit_per_day, 1.0)) * 100, 165.0), 1)
         return {
             "expected_code": exp,
             "short_truth": gt["short_truth"],
@@ -1017,7 +1028,7 @@ class ClaimsAIEngine:
                     "role": "Non-Linear Margin Classifier",
                     "pred": svm_pred,
                     "conf": round(float(max(svm_p)) * 100, 1),
-                    "case_note": f"Maps {claim.claim_id} ({si_pct}% SI, {claim.prior_claims_90d} prior) into the {'safe approval' if svm_pred == 'Approve' else 'risk/review'} margin.",
+                    "case_note": f"Maps {claim.claim_id} ({si_pct}% SI, {room_pct}% Room Cap) into the {'safe approval' if svm_pred == 'Approve' else 'risk/review'} margin.",
                     "india_note": "Effective for rare fraud clusters in 10K–500K claim portfolios",
                     "error_eval": self.explain_prediction_for_claim("SVM (RBF Kernel)", svm_pred, claim, nlp, gt, kind="ml"),
                 },
@@ -1049,6 +1060,7 @@ class ClaimsAIEngine:
                 "claim_id": claim.claim_id,
                 "claimed_inr": format_inr(claim.claimed_amount_inr),
                 "si_pct": si_pct,
+                "room_pct": room_pct,
                 "room_txt": room_txt,
                 "tenure": f"{claim.policy_tenure_years:g} Yrs",
                 "prior_90d": claim.prior_claims_90d,
@@ -1057,14 +1069,15 @@ class ClaimsAIEngine:
             },
             "svm_surface": {
                 "x_pct": (gx * 100).tolist(),
-                "y_prior": gy.tolist(),
+                "y_room_pct": (gy * 100).tolist(),
                 "z_risk": (zz * 100).tolist(),
                 "claim_x": si_pct,
-                "claim_y": float(claim.prior_claims_90d),
-                "sample_clean_x": (self.df_train_2d[self.df_train_2d["label"] == "Approve"]["claim_to_si_ratio"].iloc[:40] * 100).tolist(),
-                "sample_clean_y": self.df_train_2d[self.df_train_2d["label"] == "Approve"]["prior_claims_90d"].iloc[:40].tolist(),
-                "sample_risk_x": (self.df_train_2d[self.df_train_2d["label"] != "Approve"]["claim_to_si_ratio"].iloc[:40] * 100).tolist(),
-                "sample_risk_y": self.df_train_2d[self.df_train_2d["label"] != "Approve"]["prior_claims_90d"].iloc[:40].tolist(),
+                "claim_y": room_pct,
+                "claim_prior": float(claim.prior_claims_90d),
+                "sample_clean_x": (self.df_train_2d[self.df_train_2d["is_risk"] == 0]["claim_to_si_ratio"] * 100).round(1).tolist(),
+                "sample_clean_y": (self.df_train_2d[self.df_train_2d["is_risk"] == 0]["room_excess_ratio"] * 100).round(1).tolist(),
+                "sample_risk_x": (self.df_train_2d[self.df_train_2d["is_risk"] == 1]["claim_to_si_ratio"] * 100).round(1).tolist(),
+                "sample_risk_y": (self.df_train_2d[self.df_train_2d["is_risk"] == 1]["room_excess_ratio"] * 100).round(1).tolist(),
             },
         }
 
