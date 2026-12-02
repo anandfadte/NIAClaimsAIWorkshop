@@ -197,13 +197,13 @@ def main_page() -> None:
     # -------------------- HEADER BAR --------------------
     with ui.header().classes("bg-[#0F1E36] text-white px-6 py-3 items-center justify-between shadow-sm"):
         with ui.row().classes("items-center gap-3 min-w-0"):
-            ui.icon("health_and_safety", size="28px").classes("text-sky-300 shrink-0")
-            with ui.column().classes("gap-0 min-w-0"):
+            ui.icon("health_and_safety", size="34px").classes("text-sky-300 shrink-0")
+            with ui.column().classes("gap-0.5 min-w-0"):
                 ui.label("NIA PUNE · MDP P859 · EXECUTIVE CLAIMS AI STUDIO").classes(
-                    "text-[11px] font-bold tracking-widest text-sky-300"
+                    "text-lg md:text-2xl font-extrabold tracking-wide text-white leading-tight truncate"
                 )
                 ui.label("One Claim Across Four AI Eras: Rules → Machine Learning → Deep Learning → GenAI").classes(
-                    "text-base md:text-lg font-semibold text-white truncate"
+                    "text-xs md:text-sm font-medium text-sky-300 truncate"
                 )
 
         with ui.row().classes("items-center gap-2 shrink-0"):
