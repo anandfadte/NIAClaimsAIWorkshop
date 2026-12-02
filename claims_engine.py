@@ -1856,27 +1856,23 @@ def analyze_multilingual_note(text: str) -> dict[str, Any]:
 def compute_gradient_descent_demo(epoch: int) -> dict[str, Any]:
     """Run real batch gradient descent steps on a 2D Indian claim dataset for visual intuition."""
     rng = np.random.default_rng(7)
-    # Two clusters: Clean low-risk claims vs High-risk/Split-billing claims
-    n_pos = 25
-    n_neg = 25
-    x_clean = np.column_stack(
-        [rng.uniform(0.08, 0.42, n_pos), rng.uniform(0.0, 1.2, n_pos)]
-    )
-    x_risk = np.column_stack(
-        [rng.uniform(0.45, 0.92, n_neg), rng.uniform(1.8, 4.2, n_neg)]
-    )
+    # Two clusters: Clean low-risk claims (low SI + 0-1 prior) vs Risk/Review claims (>=45% SI or >=2 prior)
+    x_clean = np.column_stack([rng.uniform(0.06, 0.38, 28), rng.uniform(0.0, 0.95, 28)])
+    x_risk_hi = np.column_stack([rng.uniform(0.45, 0.94, 24), rng.uniform(0.0, 0.95, 24)])
+    x_risk_pr = np.column_stack([rng.uniform(0.16, 0.88, 16), rng.uniform(1.85, 4.2, 16)])
+    x_risk = np.vstack([x_risk_hi, x_risk_pr])
     X = np.vstack([x_clean, x_risk])
-    y = np.array([0] * n_pos + [1] * n_neg)  # 0 = Approve, 1 = Flag/Deny
+    y = np.array([0] * len(x_clean) + [1] * len(x_risk))  # 0 = Approve, 1 = Flag/Review/Deny
 
     # Standardize for smooth gradient steps
     X_mean = X.mean(axis=0)
     X_std = X.std(axis=0)
     Xn = (X - X_mean) / X_std
 
-    # Poor initial weights (before learning)
-    w = np.array([-0.9, 0.15])
-    b = 0.25
-    lr = 0.09
+    # Poor initial weights (before learning) that visibly rotate into diagonal separator
+    w = np.array([-0.9, 0.25])
+    b = 0.60
+    lr = 0.60
     losses = []
 
     for step in range(epoch + 1):

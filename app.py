@@ -843,6 +843,10 @@ def main_page() -> None:
                                 xaxis=dict(title="Claim (% of Sum Insured)", range=[0, 100], gridcolor="#E2E8F0"),
                                 yaxis=dict(title="Prior Claims (90d)", range=[-0.3, 4.5], gridcolor="#E2E8F0"),
                                 legend=dict(orientation="h", y=1.04, yanchor="bottom", x=0.5, xanchor="center", font=dict(size=10.5)),
+                                annotations=[
+                                    dict(x=15, y=1.45, text="← Approve Zone", showarrow=False, font=dict(size=10, color="#047857")),
+                                    dict(x=82, y=4.25, text="Flag / Review Zone →", showarrow=False, font=dict(size=10, color="#B91C1C")),
+                                ],
                             )
                         )
                         gd_plot_box.clear()

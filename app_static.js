@@ -756,7 +756,7 @@
             { type: "scatter", mode: "lines", name: "Linear Boundary", x: gd.x0_line, y: gd.x1_line, line: { color: "#2563EB", width: 3 } },
             { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_prior], text: ["THIS CLAIM"], textposition: starPosGd, marker: { color: "#F59E0B", size: 15, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
           ],
-          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } } },
+          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } }, annotations: [{ x: 15, y: 1.45, text: "← Approve Zone", showarrow: false, font: { size: 10, color: "#047857" } }, { x: 82, y: 4.25, text: "Flag / Review Zone →", showarrow: false, font: { size: 10, color: "#B91C1C" } }] },
           { responsive: true, displayModeBar: false }
         );
       };
