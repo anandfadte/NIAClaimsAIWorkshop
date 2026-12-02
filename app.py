@@ -213,18 +213,33 @@ def main_page() -> None:
                 )
 
         with ui.row().classes("items-center gap-2 shrink-0"):
-            with ui.button("Samples", icon="folder_open").props("outline dense color=white no-caps").classes("text-xs px-3"):
-                with ui.menu():
-                    ui.menu_item(
-                        "Case 1 · Dengue (.txt)",
-                        on_click=lambda: ui.download(SAMPLE_DIR / "claim_01_dengue_ped_false_positive.txt"),
+            txt_samples = [
+                ("Case 01 · Dengue + Diabetes (.txt)", SAMPLE_DIR / "claim_01_dengue_ped_false_positive.txt"),
+                ("Case 02 · Cardiac PTCA Rs 5.4L (.txt)", SAMPLE_DIR / "claim_02_cardiac_ptca_5_4L.txt"),
+                ("Case 03 · Hinglish Ortho Upcoding (.txt)", SAMPLE_DIR / "claim_03_hinglish_ortho_upcoding.txt"),
+                ("Case 04 · Year-1 DKA Exclusion (.txt)", SAMPLE_DIR / "claim_04_year1_ped_exclusion.txt"),
+                ("Case 05 · Split Billing 4x90d (.txt)", SAMPLE_DIR / "claim_05_temporal_split_billing.txt"),
+                ("Case 06 · Missing Stent Docs (.txt)", SAMPLE_DIR / "claim_06_missing_stent_docs.txt"),
+                ("Case 07 · Ectopic vs Maternity (.txt)", PARTICIPANT_DIR / "p01_ectopic_emergency_vs_maternity.txt"),
+                ("Case 08 · NABH AYUSH Panchakarma (.txt)", PARTICIPANT_DIR / "p02_ayush_panchakarma_kottakkal.txt"),
+                ("Case 09 · Hinglish Alcohol Negated (.txt)", PARTICIPANT_DIR / "p03_hinglish_trauma_alcohol_negation.txt"),
+                ("Case 10 · Daycare Oncology Rs 6.2L (.txt)", PARTICIPANT_DIR / "p04_oncology_immunotherapy_daycare_6_2L.txt"),
+                ("Case 11 · AI Deepfake Consumables (.txt)", PARTICIPANT_DIR / "p05_consumables_padding_upcoded_mesh.txt"),
+                ("Case 12 · Clause Conflict Cataract (.txt)", PARTICIPANT_DIR / "p06_cataract_sublimit_40k.txt"),
+                ("Bonus 13 · Clean Appendicitis Tier-2 (.txt)", PARTICIPANT_DIR / "p07_appendicitis_clean_tier2.txt"),
+                ("Bonus 14 · Hinglish Dil Ka Daura (.txt)", PARTICIPANT_DIR / "p08_cardiac_hinglish_dil_ka_daura.txt"),
+                ("Bonus 15 · Blurred Seal + Dup Bill (.txt)", PARTICIPANT_DIR / "p09_blurred_bill_duplicate_pharmacy.txt"),
+            ]
+            with ui.button("Samples (.txt)", icon="folder_open").props("outline dense color=white no-caps").classes("text-xs px-3"):
+                with ui.menu().classes("max-h-[72vh] overflow-y-auto w-72"):
+                    ui.label("Download any .txt claim -> edit -> Upload").classes(
+                        "px-4 py-1.5 text-[11px] font-bold text-slate-500 border-b border-slate-100"
                     )
+                    for label, fpath in txt_samples:
+                        ui.menu_item(label, on_click=lambda p=fpath: ui.download(p))
+                    ui.separator()
                     ui.menu_item(
-                        "Case 2 · Cardiac Rs 5.4L (.json)",
-                        on_click=lambda: ui.download(SAMPLE_DIR / "claim_02_cardiac_ptca_5_4L.json"),
-                    )
-                    ui.menu_item(
-                        "Participant Guide (.md)",
+                        "Participant ChatGPT Guide (.md)",
                         on_click=lambda: ui.download(PARTICIPANT_DIR / "ChatGPT_Comparison_Guide.md"),
                     )
 

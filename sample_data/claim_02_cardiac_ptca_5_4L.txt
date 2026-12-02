@@ -1,0 +1,13 @@
+CLAIM_ID: CLM-IND-2026-2089
+PATIENT: Meenakshi Iyer | Age: 58 | Gender: F | City: Tier 1 (Mumbai)
+POLICY: HDFC Ergo Optima Secure | Sum Insured: Rs 10,00,000 | Tenure: 6 Years
+HOSPITAL: Fortis Mulund, Mumbai
+ROOM_RENT: Rs 14,000/day (Policy Limit: Rs 10,000/day) | LOS: 5 Days
+CLAIMED_AMOUNT: Rs 5,40,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+58F presented with acute retrosternal chest pain radiating to left arm for 3 hours, diaphoresis, ECG ST-elevation in anterior leads, Troponin-I elevated.
+Coronary Angiography (CAG) revealed 90% proximal LAD stenosis. Primary PTCA with 1 drug-eluting stent (DES) deployed successfully.
+No history of prior cardiac surgery. Patient discharged hemodynamically stable.
+Billing Check: No invoice tampering detected; room rent exceeds policy cap of Rs 10,000/day.

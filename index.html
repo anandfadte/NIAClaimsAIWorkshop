@@ -53,14 +53,26 @@
       </div>
       <div class="relative shrink-0">
         <button id="samplesBtn" class="px-3 py-1.5 rounded-lg border border-white/40 text-xs font-semibold hover:bg-white/10">
-          Samples ▾
+          Samples (.txt) ▾
         </button>
-        <div id="samplesMenu" class="hidden absolute right-0 mt-1 w-64 bg-white text-slate-800 rounded-lg shadow-lg border border-slate-200 z-50 py-1 text-xs">
-          <a href="./sample_data/claim_01_dengue_ped_false_positive.txt" download class="block px-3.5 py-2 hover:bg-slate-100">Case 1 · Dengue (.txt)</a>
-          <a href="./sample_data/claim_02_cardiac_ptca_5_4L.json" download class="block px-3.5 py-2 hover:bg-slate-100">Case 2 · Cardiac Rs 5.4L (.json)</a>
-          <a href="./participant_sample_claims/p05_consumables_padding_upcoded_mesh.txt" download class="block px-3.5 py-2 hover:bg-slate-100">Case 11 · Deepfake Prose (.txt)</a>
-          <a href="./participant_sample_claims/p06_cataract_sublimit_40k.json" download class="block px-3.5 py-2 hover:bg-slate-100">Case 12 · Clause Conflict (.json)</a>
-          <a href="./participant_sample_claims/ChatGPT_Comparison_Guide.md" download class="block px-3.5 py-2 hover:bg-slate-100 border-t border-slate-100 font-semibold text-blue-700">Participant ChatGPT Guide (.md)</a>
+        <div id="samplesMenu" class="hidden absolute right-0 mt-1 w-80 max-h-[72vh] overflow-y-auto bg-white text-slate-800 rounded-lg shadow-lg border border-slate-200 z-50 py-1 text-xs">
+          <div class="px-3.5 py-1.5 text-[11px] font-bold text-slate-500 border-b border-slate-100">Download any .txt claim → edit → + Upload Claim</div>
+          <a href="./sample_data/claim_01_dengue_ped_false_positive.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 01 · Dengue + Diabetes (.txt)</a>
+          <a href="./sample_data/claim_02_cardiac_ptca_5_4L.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 02 · Cardiac PTCA Rs 5.4L (.txt)</a>
+          <a href="./sample_data/claim_03_hinglish_ortho_upcoding.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 03 · Hinglish Ortho Upcoding (.txt)</a>
+          <a href="./sample_data/claim_04_year1_ped_exclusion.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 04 · Year-1 DKA Exclusion (.txt)</a>
+          <a href="./sample_data/claim_05_temporal_split_billing.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 05 · Split Billing 4x90d (.txt)</a>
+          <a href="./sample_data/claim_06_missing_stent_docs.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 06 · Missing Stent Docs (.txt)</a>
+          <a href="./participant_sample_claims/p01_ectopic_emergency_vs_maternity.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 07 · Ectopic vs Maternity (.txt)</a>
+          <a href="./participant_sample_claims/p02_ayush_panchakarma_kottakkal.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 08 · NABH AYUSH Panchakarma (.txt)</a>
+          <a href="./participant_sample_claims/p03_hinglish_trauma_alcohol_negation.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 09 · Hinglish Alcohol Negated (.txt)</a>
+          <a href="./participant_sample_claims/p04_oncology_immunotherapy_daycare_6_2L.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 10 · Daycare Oncology Rs 6.2L (.txt)</a>
+          <a href="./participant_sample_claims/p05_consumables_padding_upcoded_mesh.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 11 · AI Deepfake Consumables (.txt)</a>
+          <a href="./participant_sample_claims/p06_cataract_sublimit_40k.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Case 12 · Clause Conflict Cataract (.txt)</a>
+          <a href="./participant_sample_claims/p07_appendicitis_clean_tier2.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100 border-t border-slate-100">Bonus 13 · Clean Appendicitis Tier-2 (.txt)</a>
+          <a href="./participant_sample_claims/p08_cardiac_hinglish_dil_ka_daura.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Bonus 14 · Hinglish Dil Ka Daura (.txt)</a>
+          <a href="./participant_sample_claims/p09_blurred_bill_duplicate_pharmacy.txt" download class="block px-3.5 py-1.5 hover:bg-slate-100">Bonus 15 · Blurred Seal + Dup Bill (.txt)</a>
+          <a href="./participant_sample_claims/ChatGPT_Comparison_Guide.md" download class="block px-3.5 py-2 hover:bg-slate-100 border-t border-slate-200 font-semibold text-blue-700">Participant ChatGPT Guide (.md)</a>
         </div>
       </div>
     </div>

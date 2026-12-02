@@ -1,0 +1,13 @@
+CLAIM_ID: CLM-IND-2026-7822
+PATIENT: Arvind Deshmukh | Age: 55 | Gender: M | City: Tier 2 (Aurangabad)
+POLICY: Star Health Family Optima | Sum Insured: Rs 5,00,000 | Tenure: 5 Years
+HOSPITAL: MGM Medical Centre, Aurangabad (Network - Tier 2)
+ROOM_RENT: Rs 5,000/day (Policy Limit: Rs 5,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 3,45,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+Patient ko subah achanak tez chest pain aur dil ka daura pada (acute anterior wall MI, ICD I21.9).
+Emergency CAG revealed 95% LAD occlusion; primary PTCA with drug-eluting stenting done immediately.
+Past History: No history of diabetes or alcohol use. All CAG CD, stent barcode sticker, and discharge summary attached.
+Billing Check: Standard NPPA stent ceiling followed; no invoice tampering detected.

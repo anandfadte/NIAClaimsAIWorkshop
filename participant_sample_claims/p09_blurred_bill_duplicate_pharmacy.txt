@@ -1,0 +1,12 @@
+CLAIM_ID: CLM-IND-2026-7935
+PATIENT: Vikram Mehta | Age: 46 | Gender: M | City: Tier 2 (Surat)
+POLICY: HDFC Ergo MyHealth Suraksha | Sum Insured: Rs 5,00,000 | Tenure: 3 Years
+HOSPITAL: Apex Poly Clinic, Surat (Non-Network)
+ROOM_RENT: Rs 4,500/day (Policy Limit: Rs 5,000/day) | LOS: 4 Days
+CLAIMED_AMOUNT: Rs 1,68,000
+PRIOR_CLAIMS_90D: 1
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+46M admitted for acute viral fever and dehydration (ICD R50.9); managed conservatively with IV fluids.
+Hospital note looks standard clinically, however billing audit found blurred hospital seal and duplicate pharmacy billing across Day 2 and Day 3 invoices.
+Billing Check: Suspected invoice font mismatch on room & pharmacy totals.

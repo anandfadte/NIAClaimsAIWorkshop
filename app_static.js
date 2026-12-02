@@ -216,11 +216,17 @@
     let icd = c.icd_code_submitted || "R69";
     let icdLabel = "Verified Clinical Diagnosis";
     if (notes.includes("dengue") || notes.includes("ns1")) { icd = "A90"; icdLabel = "Dengue Fever"; }
-    else if (notes.includes("ptca") || notes.includes("stent") || notes.includes("chest pain")) { icd = "I21.9"; icdLabel = "Acute Myocardial Infarction"; }
+    else if (notes.includes("ptca") || notes.includes("stent") || notes.includes("chest pain") || notes.includes("dil ka daura")) { icd = "I21.9"; icdLabel = "Acute Myocardial Infarction"; }
+    else if (notes.includes("ectopic") || notes.includes("salpingectomy")) { icd = "O00.1"; icdLabel = "Ruptured Ectopic Pregnancy (Emergency)"; }
+    else if (isAyush) { icd = "M54.1"; icdLabel = "Lumbar Radiculopathy (NABH AYUSH Inpatient)"; }
+    else if (notes.includes("bike skid") || notes.includes("clavicle")) { icd = "S42.0"; icdLabel = "Clavicle & Tibia Fracture (Alcohol Negated)"; }
+    else if (notes.includes("ghutne") || notes.includes("knee ka dard")) { icd = "M25.5"; icdLabel = "Knee Joint Pain (Arthroscopy — NOT TKR)"; }
+    else if (notes.includes("appendic")) { icd = "K35.8"; icdLabel = "Acute Appendicitis"; }
     else if (isConflict) { icd = "H25.1 + H33.0"; icdLabel = "Cataract + Retinal Tear (Clause Conflict)"; }
     else if (notes.includes("cataract")) { icd = "H25.1"; icdLabel = "Senile Cataract (Rs 40,000/eye Sub-Limit)"; }
     else if (notes.includes("cholecyst")) { icd = "K80.2"; icdLabel = "Acute Calculous Cholecystitis"; }
     else if (notes.includes("immunotherapy") || notes.includes("nsclc")) { icd = "C34.9"; icdLabel = "Stage IIIB NSCLC (Daycare Immunotherapy)"; }
+    else if (notes.includes("viral fever")) { icd = "R50.9"; icdLabel = "Acute Viral Fever & Dehydration"; }
 
     // Era 1 Rule-Based
     const roomExcess = c.room_rent_per_day > c.room_limit_per_day;

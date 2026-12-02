@@ -1,0 +1,13 @@
+CLAIM_ID: CLM-IND-2026-7710
+PATIENT: Ananya Kulkarni | Age: 31 | Gender: F | City: Tier 2 (Nagpur)
+POLICY: New India Mediclaim Plus | Sum Insured: Rs 5,00,000 | Tenure: 4 Years
+HOSPITAL: Orange City Hospital, Nagpur (Network - Tier 2)
+ROOM_RENT: Rs 4,200/day (Policy Limit: Rs 5,000/day) | LOS: 3 Days
+CLAIMED_AMOUNT: Rs 96,000
+PRIOR_CLAIMS_90D: 0
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+31F admitted via casualty with acute right iliac fossa pain, rebound tenderness, and leukocytosis.
+USG abdomen confirmed acute non-perforated appendicitis (ICD K35.8). Emergency laparoscopic appendectomy performed cleanly under general anaesthesia.
+No history of diabetes, hypertension, or prior abdominal surgery. Patient discharged stable on Day 3.
+Billing Check: Complete OT notes and pharmacy breakup attached; no invoice tampering detected.

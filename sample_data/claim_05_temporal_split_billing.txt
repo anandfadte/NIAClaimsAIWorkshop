@@ -1,0 +1,12 @@
+CLAIM_ID: CLM-IND-2026-5088
+PATIENT: Deepak Joshi | Age: 61 | Gender: M | City: Tier 3 (Nagpur)
+POLICY: Family Floater Health | Sum Insured: Rs 3,00,000 | Tenure: 2 Years
+HOSPITAL: Jeevan Jyoti Nursing Home, Nagpur
+ROOM_RENT: Rs 4,000/day (Policy Limit: Rs 3,000/day) | LOS: 8 Days
+CLAIMED_AMOUNT: Rs 2,65,000
+PRIOR_CLAIMS_90D: 4
+
+DISCHARGE SUMMARY & CLINICAL NOTES:
+Patient c/o tez bukhar and generalized weakness. 4 repeat short admissions in last 85 days at same facility (split billing pattern across Day -72, Day -48, Day -21, Day 0).
+Missing mandatory original lab slips and discharge vitals chart.
+Billing Check: Pharmacy invoice shows font mismatch and duplicate batch numbers.
