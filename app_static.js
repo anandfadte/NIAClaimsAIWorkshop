@@ -8,6 +8,10 @@
   let GUARDRAILS_ON = true;
   let GD_EPOCH = 15;
   let CUSTOM_LABEL = null;
+  let CHANGE_SOURCE = null;
+  let PREV_SNAPSHOT = null;
+
+  const numOr = (v, def) => (v === null || v === undefined || v === "" ? def : Number(v));
 
   const esc = (s) =>
     String(s ?? "")
@@ -77,20 +81,20 @@
       return {
         claim_id: String(d.claim_id || "CLM-JSON-UPLOAD"),
         patient_name: String(d.patient_name || "Uploaded Insured"),
-        patient_age: Number(d.patient_age || 45),
+        patient_age: numOr(d.patient_age, 45),
         gender: String(d.gender || "M"),
         hospital_name: String(d.hospital_name || "Uploaded Network Hospital"),
-        sum_insured_inr: Number(d.sum_insured_inr || 500000),
-        policy_tenure_years: Number(d.policy_tenure_years || 3),
-        claimed_amount_inr: Number(d.claimed_amount_inr || 100000),
-        room_rent_per_day: Number(d.room_rent_per_day || 5000),
-        room_limit_per_day: Number(d.room_limit_per_day || 5000),
-        length_of_stay: Number(d.length_of_stay || 3),
-        prior_claims_90d: Number(d.prior_claims_90d || 0),
+        sum_insured_inr: numOr(d.sum_insured_inr, 500000),
+        policy_tenure_years: numOr(d.policy_tenure_years, 3),
+        claimed_amount_inr: numOr(d.claimed_amount_inr, 100000),
+        room_rent_per_day: numOr(d.room_rent_per_day, 5000),
+        room_limit_per_day: numOr(d.room_limit_per_day, 5000),
+        length_of_stay: numOr(d.length_of_stay, 3),
+        prior_claims_90d: numOr(d.prior_claims_90d, 0),
         icd_code_submitted: String(d.icd_code_submitted || "R69"),
         clinical_notes: String(d.clinical_notes || ""),
-        missing_fields_count: Number(d.missing_fields_count || 0),
-        bill_tamper_score: Number(d.bill_tamper_score || 0.05),
+        missing_fields_count: numOr(d.missing_fields_count, 0),
+        bill_tamper_score: numOr(d.bill_tamper_score, 0.05),
         expected_outcome: String(d.expected_outcome || ""),
       };
     }
@@ -233,7 +237,7 @@
     if (tamper >= 0.7 || upcoding || pedActive) dlPred = "Deny";
     else if (isDeepfake || isConflict) dlPred = "Approve";
     else if (isOncAmb && c.prior_claims_90d >= 2) dlPred = "Deny";
-    else if (c.missing_fields_count >= 1 && notes.includes("missing")) dlPred = "Query_or_Review";
+    else if (c.missing_fields_count >= 2 || (c.missing_fields_count >= 1 && notes.includes("missing"))) dlPred = "Query_or_Review";
     else if (roomExcess) dlPred = "Query_or_Review";
     else dlPred = "Approve";
 
@@ -247,11 +251,11 @@
     else if (pedActive) { genaiPred = "Deny"; admissible = 0; clauses.push(BUNDLE.policy_clauses["3.1"]); }
     else if (tamper >= 0.7 || upcoding) { genaiPred = "Deny"; admissible = 0; clauses.push(BUNDLE.policy_clauses["5.1"]); }
     else if (isCataract) { genaiPred = "Query_or_Review"; admissible = Math.min(40000, admissible); clauses.push(BUNDLE.policy_clauses["4.5"]); }
-    else if (roomExcess || (c.missing_fields_count >= 1 && notes.includes("missing"))) {
+    else if (roomExcess || c.missing_fields_count >= 2 || (c.missing_fields_count >= 1 && notes.includes("missing"))) {
       genaiPred = "Query_or_Review";
       genaiConf = isOncAmb ? 72 : 92;
       if (roomExcess) { admissible = Math.round(c.claimed_amount_inr * (c.room_limit_per_day / Math.max(c.room_rent_per_day, 1))); clauses.push(BUNDLE.policy_clauses["4.2b"]); }
-      if (notes.includes("missing")) clauses.push(BUNDLE.policy_clauses["6.2"]);
+      if (notes.includes("missing") || c.missing_fields_count >= 2) clauses.push(BUNDLE.policy_clauses["6.2"]);
     } else if (c.claimed_amount_inr > 500000) {
       genaiPred = "Query_or_Review"; genaiConf = 93; clauses.push(BUNDLE.policy_clauses["IRDAI-2024"]);
     } else {
@@ -444,15 +448,15 @@
       patient_age: ACTIVE_DATA.claim.patient_age || 45,
       gender: ACTIVE_DATA.claim.gender || "M",
       hospital_name: document.getElementById("inHosp").value || "Network Hospital",
-      claimed_amount_inr: Number(document.getElementById("inAmt").value || 0),
-      sum_insured_inr: Number(document.getElementById("inSi").value || 500000),
-      room_rent_per_day: Number(document.getElementById("inRoom").value || 5000),
-      room_limit_per_day: Number(document.getElementById("inLimit").value || 5000),
-      policy_tenure_years: Number(document.getElementById("inTenure").value || 1),
-      prior_claims_90d: Number(document.getElementById("inPrior").value || 0),
-      missing_fields_count: Number(document.getElementById("inMissing").value || 0),
+      claimed_amount_inr: numOr(document.getElementById("inAmt").value, 0),
+      sum_insured_inr: numOr(document.getElementById("inSi").value, 500000),
+      room_rent_per_day: numOr(document.getElementById("inRoom").value, 5000),
+      room_limit_per_day: numOr(document.getElementById("inLimit").value, 5000),
+      policy_tenure_years: numOr(document.getElementById("inTenure").value, 1),
+      prior_claims_90d: numOr(document.getElementById("inPrior").value, 0),
+      missing_fields_count: numOr(document.getElementById("inMissing").value, 0),
       expected_outcome: document.getElementById("inExpected").value || "",
-      bill_tamper_score: Number(document.getElementById("inTamper").value || 0),
+      bill_tamper_score: numOr(document.getElementById("inTamper").value, 0),
       clinical_notes: document.getElementById("inNotes").value || "",
       length_of_stay: ACTIVE_DATA.claim.length_of_stay || 4,
       icd_code_submitted: ACTIVE_DATA.claim.icd_code_submitted || "R69",
@@ -460,6 +464,18 @@
   }
 
   function renderHeaderAndTopBanners() {
+    const sel = document.getElementById("claimSelect");
+    const existingCustom = sel.querySelector('option[value="__custom__"]');
+    if (CUSTOM_LABEL) {
+      const opt = existingCustom || document.createElement("option");
+      opt.value = "__custom__";
+      opt.textContent = `Custom · ${CUSTOM_LABEL}`;
+      if (!existingCustom) sel.appendChild(opt);
+      sel.value = "__custom__";
+    } else if (existingCustom) {
+      existingCustom.remove();
+    }
+
     const c = ACTIVE_DATA.claim;
     const prefix = CUSTOM_LABEL ? `[${CUSTOM_LABEL}] · ` : "";
     document.getElementById("summaryLine").textContent =
@@ -467,18 +483,43 @@
       `Sum Insured: Rs ${formatINR(c.sum_insured_inr)}  |  Room: Rs ${formatINR(c.room_rent_per_day)} / Cap Rs ${formatINR(c.room_limit_per_day)}  |  ` +
       `Tenure: ${c.policy_tenure_years} Yrs  |  Prior 90d: ${c.prior_claims_90d}`;
 
+    const gt = ACTIVE_DATA.gt;
+    const deltaEl = document.getElementById("deltaBanner");
+    if (CHANGE_SOURCE && PREV_SNAPSHOT) {
+      const diffs = [];
+      if (PREV_SNAPSHOT.claim_id !== c.claim_id) diffs.push(`Claim: ${PREV_SNAPSHOT.claim_id} → ${c.claim_id}`);
+      if (PREV_SNAPSHOT.short_truth !== gt.short_truth) diffs.push(`Ground Truth: ${PREV_SNAPSHOT.short_truth} → ${gt.short_truth}`);
+      if (PREV_SNAPSHOT.admissible_inr !== gt.admissible_inr) diffs.push(`Est. Payout: Rs ${formatINR(PREV_SNAPSHOT.admissible_inr)} → Rs ${formatINR(gt.admissible_inr)}`);
+      const eraNames = { rule: "Era 1 Rules", ml: "Era 2 ML", dl: "Era 3 DL", genai: "Era 4 GenAI" };
+      ACTIVE_DATA.overview.forEach((o) => {
+        const oldD = PREV_SNAPSHOT.decisions[o.era_id];
+        if (oldD && oldD !== o.decision) diffs.push(`${eraNames[o.era_id]}: ${decisionLabel(oldD)} → ${decisionLabel(o.decision)}`);
+      });
+      deltaEl.textContent = diffs.length
+        ? `${CHANGE_SOURCE} Applied → ${diffs.join("  |  ")}`
+        : `${CHANGE_SOURCE} Applied → Recalculated ${c.claim_id}; no decision boundary crossed yet (thresholds: Tamper >= 0.70, Room > Cap, Prior 90d >= 2, Missing >= 2, or Claimed > Rs 5,00,000).`;
+      deltaEl.classList.remove("hidden");
+      CHANGE_SOURCE = null;
+    } else if (!CUSTOM_LABEL) {
+      deltaEl.classList.add("hidden");
+    }
+
+    const decMap = {};
+    ACTIVE_DATA.overview.forEach((o) => { decMap[o.era_id] = o.decision; });
+    PREV_SNAPSHOT = { claim_id: c.claim_id, short_truth: gt.short_truth, admissible_inr: gt.admissible_inr, decisions: decMap };
+
     document.getElementById("caseBriefBox").innerHTML = `
       <div class="flex items-baseline gap-2"><span class="text-sm font-bold text-[#0F1E36] shrink-0">Case Background:</span><span class="text-[15px] text-slate-800 leading-snug">${esc(ACTIVE_DATA.brief.background)}</span></div>
       <div class="flex items-baseline gap-2"><span class="text-sm font-bold text-blue-800 shrink-0">AI Challenge:</span><span class="text-[15px] text-blue-950 font-medium leading-snug">${esc(ACTIVE_DATA.brief.challenge)}</span></div>
     `;
 
-    const gt = ACTIVE_DATA.gt;
+    const gt2 = ACTIVE_DATA.gt;
     document.getElementById("groundTruthBanner").innerHTML = `
       <div class="flex items-center gap-3 flex-wrap">
         <span class="text-xs font-bold tracking-wider text-slate-500">ACTUAL GROUND TRUTH (EXPECTED):</span>
-        <span class="px-3 py-1 rounded-full text-xs font-bold ${decisionPillCls(gt.expected_code)}">${esc(gt.validity_label)}</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold ${decisionPillCls(gt2.expected_code)}">${esc(gt2.validity_label)}</span>
       </div>
-      <span class="text-sm text-slate-700 font-medium">${esc(gt.reason)}</span>
+      <span class="text-sm text-slate-700 font-medium">${esc(gt2.reason)}</span>
     `;
 
     const topBorders = {
@@ -929,6 +970,7 @@
     const p = BUNDLE.presets[index];
     ACTIVE_DATA = p;
     CUSTOM_LABEL = null;
+    CHANGE_SOURCE = null;
     document.getElementById("claimSelect").value = p.key;
     syncEditorFromClaim(p.claim);
     renderHeaderAndTopBanners();
@@ -971,7 +1013,8 @@
     };
     document.getElementById("applyEditBtn").onclick = () => {
       const edited = readEditorToClaim();
-      CUSTOM_LABEL = "Live Edited";
+      CUSTOM_LABEL = `Live Edited (${edited.claim_id})`;
+      CHANGE_SOURCE = "Q&A Parameter Edit";
       ACTIVE_DATA = evaluateCustomClaim(edited);
       renderHeaderAndTopBanners();
       renderActiveTab();
@@ -986,6 +1029,7 @@
       const text = await file.text();
       const parsed = parseClaimFile(file.name, text);
       CUSTOM_LABEL = `Uploaded: ${file.name}`;
+      CHANGE_SOURCE = `Upload (${file.name})`;
       ACTIVE_DATA = evaluateCustomClaim(parsed);
       syncEditorFromClaim(parsed);
       modal.classList.add("hidden");

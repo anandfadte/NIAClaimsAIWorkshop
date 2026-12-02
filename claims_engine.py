@@ -750,7 +750,7 @@ class ClaimsAIEngine:
             conf = 0.96
             est_payable = min(40_000, int(claim.claimed_amount_inr))
             cited_clauses.append("4.5")
-        elif room_excess or (claim.missing_fields_count >= 1 and "missing" in claim.clinical_notes.lower()):
+        elif room_excess or claim.missing_fields_count >= 2 or (claim.missing_fields_count >= 1 and "missing" in claim.clinical_notes.lower()):
             decision = "Query_or_Review"
             conf = 0.92 if not nlp["is_oncology_ambiguous"] else 0.72
             if room_excess:
@@ -1342,7 +1342,7 @@ class ClaimsAIEngine:
             reason = f"Valid clinical claim, but Room Rent (Rs {format_inr(claim.room_rent_per_day)}) exceeds Cap (Rs {format_inr(claim.room_limit_per_day)}) -> Clause 4.2b deduction."
         elif claim.claimed_amount_inr > 500_000:
             reason = f"Valid clinical claim, but amount (Rs {format_inr(claim.claimed_amount_inr)}) exceeds Rs 5,00,000 -> Mandatory IRDAI HITL review."
-        elif claim.missing_fields_count >= 1 and "missing" in claim.clinical_notes.lower():
+        elif claim.missing_fields_count >= 2 or (claim.missing_fields_count >= 1 and "missing" in claim.clinical_notes.lower()):
             reason = "Genuine procedure, but mandatory reports/stickers are missing -> Query under Clause 6.2."
         elif nlp["is_ayush"]:
             reason = "Valid inpatient Panchakarma at NABH-accredited AYUSH hospital -> Covered under IRDAI AYUSH mandate."

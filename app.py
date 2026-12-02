@@ -192,6 +192,8 @@ def main_page() -> None:
         "guardrails": True,
         "editor_open": False,
         "custom_label": None,
+        "change_source": None,
+        "prev_snapshot": None,
     }
 
     # -------------------- HEADER BAR --------------------
@@ -236,6 +238,7 @@ def main_page() -> None:
                 parsed = parse_uploaded_claim(e.file.name, text)
                 active_state["preset"] = "custom"
                 active_state["custom_label"] = f"Uploaded: {e.file.name}"
+                active_state["change_source"] = f"Uploaded {e.file.name}"
                 apply_claim_to_inputs(parsed)
                 upload_widget.reset()
                 upload_dialog.close()
@@ -284,8 +287,12 @@ def main_page() -> None:
                         on_click=upload_dialog.open,
                     ).props("unelevated dense no-caps color=primary").classes("text-sm px-3")
 
-            # Slim 1-line summary + plain-English Case Background & AI Challenge
+            # Slim 1-line summary + live delta banner + plain-English Case Background & AI Challenge
             summary_line = ui.label("").classes("text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5")
+            delta_banner = ui.label("").classes(
+                "w-full text-xs font-semibold text-emerald-950 bg-emerald-50 border border-emerald-300 rounded-lg px-3.5 py-2"
+            )
+            delta_banner.visible = False
             case_brief_box = ui.column().classes(
                 "w-full bg-blue-50/60 border border-blue-200 rounded-lg px-3.5 py-2.5 gap-1"
             )
@@ -335,7 +342,7 @@ def main_page() -> None:
                     ui.button(
                         "Apply & Re-Run",
                         icon="play_arrow",
-                        on_click=lambda: refresh_all_views(),
+                        on_click=lambda: apply_live_edit(),
                     ).props("unelevated color=primary no-caps").classes("md:col-span-2 h-10 font-semibold")
 
                 in_notes = ui.textarea("Discharge Summary / Clinical Notes", value=initial_claim.clinical_notes).props(
@@ -428,9 +435,16 @@ def main_page() -> None:
         tamper_lbl.set_text(f"CNN Bill Tamper Risk: {c.bill_tamper_score:.2f}")
         in_notes.value = c.clinical_notes
 
+    def apply_live_edit() -> None:
+        active_state["preset"] = "custom"
+        active_state["custom_label"] = f"Live Edited: {in_id.value or 'Custom'}"
+        active_state["change_source"] = "Q&A Parameter Edit"
+        refresh_all_views()
+
     def load_preset(key: str) -> None:
         active_state["preset"] = key
         active_state["custom_label"] = None
+        active_state["change_source"] = None
         _, path = PRESET_CLAIMS[key]
         parsed = parse_uploaded_claim(path.name, path.read_text(encoding="utf-8"))
         apply_claim_to_inputs(parsed)
@@ -1121,6 +1135,18 @@ def main_page() -> None:
 
     def refresh_all_views() -> None:
         claim = read_claim_from_inputs()
+        # Keep Active Claim dropdown in sync with Upload / Q&A custom edits
+        if active_state["custom_label"]:
+            opts = {k: title for k, (title, _) in PRESET_CLAIMS.items()}
+            opts["custom"] = f"Custom · {active_state['custom_label']}"
+            claim_select.options = opts
+            claim_select.value = "custom"
+            claim_select.update()
+        elif "custom" in claim_select.options:
+            claim_select.options = {k: title for k, (title, _) in PRESET_CLAIMS.items()}
+            claim_select.value = active_state["preset"]
+            claim_select.update()
+
         prefix = f"[{active_state['custom_label']}] · " if active_state["custom_label"] else ""
         summary_line.set_text(
             f"{prefix}{claim.claim_id}  |  {claim.hospital_name}  |  "
@@ -1140,6 +1166,42 @@ def main_page() -> None:
                 ui.label(brief["challenge"]).classes("text-[15px] text-blue-950 font-medium leading-snug")
         results = ENGINE.evaluate_single_claim(claim)
         gt = ENGINE.get_ground_truth(claim)
+
+        prev = active_state.get("prev_snapshot")
+        src = active_state.get("change_source")
+        if src and prev:
+            diffs = []
+            if prev["claim_id"] != claim.claim_id:
+                diffs.append(f"Claim: {prev['claim_id']} -> {claim.claim_id}")
+            if prev["short_truth"] != gt["short_truth"]:
+                diffs.append(f"Ground Truth: {prev['short_truth']} -> {gt['short_truth']}")
+            if prev["admissible_inr"] != gt["admissible_inr"]:
+                diffs.append(f"Est. Payout: Rs {format_inr(prev['admissible_inr'])} -> Rs {format_inr(gt['admissible_inr'])}")
+            era_names = [("rule", "Era 1 Rules"), ("ml", "Era 2 ML"), ("dl", "Era 3 DL"), ("genai", "Era 4 GenAI")]
+            for ek, ename in era_names:
+                old_d = prev["decisions"].get(ek)
+                new_d = results[ek].decision
+                if old_d != new_d:
+                    diffs.append(f"{ename}: {decision_label(old_d)} -> {decision_label(new_d)}")
+            if diffs:
+                delta_banner.set_text(f"{src} Applied -> " + "  |  ".join(diffs))
+            else:
+                delta_banner.set_text(
+                    f"{src} Applied -> Recalculated {claim.claim_id}; no decision boundary crossed yet "
+                    "(thresholds fire at Tamper >= 0.70, Room > Cap, Prior 90d >= 2, Missing >= 2, or Claimed > Rs 5,00,000)."
+                )
+            delta_banner.visible = True
+            active_state["change_source"] = None
+        elif not active_state["custom_label"]:
+            delta_banner.visible = False
+
+        active_state["prev_snapshot"] = {
+            "claim_id": claim.claim_id,
+            "short_truth": gt["short_truth"],
+            "admissible_inr": gt["admissible_inr"],
+            "decisions": {k: results[k].decision for k in ("rule", "ml", "dl", "genai")},
+        }
+
         render_verdict_strip(claim, results, gt)
         render_overview(claim, results, gt)
         render_rules_stage(claim, results["rule"], gt)
