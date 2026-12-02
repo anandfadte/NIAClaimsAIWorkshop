@@ -99,6 +99,10 @@ def decision_pill_cls(decision: str) -> str:
 
 
 def decision_label(decision: str) -> str:
+    if decision == "Approve":
+        return "APPROVED"
+    if decision == "Deny":
+        return "DECLINED"
     if decision == "Query_or_Review":
         return "REVIEW / HITL"
     return decision.upper()
@@ -322,9 +326,9 @@ def main_page() -> None:
                     in_expected = ui.select(
                         options={
                             "": "Auto Ground Truth",
-                            "Approve": "Valid (Approve)",
+                            "Approve": "Valid (Approved)",
                             "Query_or_Review": "Valid (Review/Cap)",
-                            "Deny": "Invalid (Deny)",
+                            "Deny": "Invalid (Declined)",
                         },
                         value="",
                         label="Expected Outcome",
@@ -645,7 +649,7 @@ def main_page() -> None:
                     with ui.row().classes("w-full items-center justify-between flex-wrap gap-2"):
                         ui.label("Random Forest · Parallel Tree Voting").classes("text-lg font-bold text-slate-900")
                         ui.label(
-                            f"Tally: {tally['Approve']} Approve · {tally['Query_or_Review']} Review · {tally['Deny']} Deny"
+                            f"Tally: {tally['Approve']} Approved · {tally['Query_or_Review']} Review · {tally['Deny']} Declined"
                         ).classes("px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold")
                     ui.label(
                         f"12 independent trees inspect {drv['hospital']} (Claim {drv['si_pct']}% of SI, {drv['room_txt']}, {drv['prior_90d']} prior) simultaneously and take a majority vote."
@@ -739,7 +743,7 @@ def main_page() -> None:
                             x=surf["sample_clean_x"],
                             y=surf["sample_clean_y"],
                             mode="markers",
-                            name="Clean Claims",
+                            name="Approved (Clean)",
                             marker=dict(color="#059669", size=7),
                         )
                     )
@@ -748,7 +752,7 @@ def main_page() -> None:
                             x=surf["sample_risk_x"],
                             y=surf["sample_risk_y"],
                             mode="markers",
-                            name="Risk / Review",
+                            name="Declined / Review",
                             marker=dict(color="#DC2626", size=7, symbol="x"),
                         )
                     )
@@ -802,7 +806,7 @@ def main_page() -> None:
                                 x=gd["x_clean"][:, 0] * 100,
                                 y=gd["x_clean"][:, 1],
                                 mode="markers",
-                                name="Approve",
+                                name="Approved",
                                 marker=dict(color="#059669", size=8),
                             )
                         )
@@ -811,7 +815,7 @@ def main_page() -> None:
                                 x=gd["x_risk"][:, 0] * 100,
                                 y=gd["x_risk"][:, 1],
                                 mode="markers",
-                                name="Flag / Deny",
+                                name="Declined / Review",
                                 marker=dict(color="#DC2626", size=8, symbol="x"),
                             )
                         )
@@ -844,8 +848,8 @@ def main_page() -> None:
                                 yaxis=dict(title="Prior Claims (90d)", range=[-0.3, 4.5], gridcolor="#E2E8F0"),
                                 legend=dict(orientation="h", y=1.04, yanchor="bottom", x=0.5, xanchor="center", font=dict(size=10.5)),
                                 annotations=[
-                                    dict(x=15, y=1.45, text="← Approve Zone", showarrow=False, font=dict(size=10, color="#047857")),
-                                    dict(x=82, y=4.25, text="Flag / Review Zone →", showarrow=False, font=dict(size=10, color="#B91C1C")),
+                                    dict(x=15, y=1.45, text="← Approved Zone", showarrow=False, font=dict(size=10, color="#047857")),
+                                    dict(x=81, y=4.25, text="Declined / Review Zone →", showarrow=False, font=dict(size=10, color="#B91C1C")),
                                 ],
                             )
                         )

@@ -37,7 +37,10 @@
   }
 
   function decisionLabel(d) {
-    return d === "Query_or_Review" ? "REVIEW / HITL" : String(d || "Approve").toUpperCase();
+    if (d === "Approve") return "APPROVED";
+    if (d === "Deny") return "DECLINED";
+    if (d === "Query_or_Review") return "REVIEW / HITL";
+    return String(d || "APPROVED").toUpperCase();
   }
 
   function decisionPillCls(d) {
@@ -136,8 +139,8 @@
   function classifyError(pred, expected, claim, admissible, kind) {
     const amtStr = "Rs " + formatINR(claim.claimed_amount_inr);
     let modelSays = "";
-    if (pred === "Approve") modelSays = `APPROVE full ${amtStr} (Straight-Through Settlement)`;
-    else if (pred === "Deny") modelSays = `DENY / REPUDIATE ${amtStr} (Pay Rs 0)`;
+    if (pred === "Approve") modelSays = `APPROVED · full ${amtStr} (Straight-Through Settlement)`;
+    else if (pred === "Deny") modelSays = `DECLINED · ${amtStr} (Pay Rs 0)`;
     else if ((kind === "genai" || kind === "gen6") && admissible < claim.claimed_amount_inr) {
       modelSays = `REVIEW / HITL · Est. Admissible Rs ${formatINR(admissible)} (of ${amtStr})`;
     } else {
@@ -275,13 +278,13 @@
       ? "Deny"
       : genaiPred;
     const gtAdmissible = expected === "Deny" ? 0 : admissible;
-    const shortTruth = expected === "Approve" ? "VALID (APPROVE)" : expected === "Query_or_Review" ? "VALID · NEEDS REVIEW" : "INVALID (DENY)";
+    const shortTruth = expected === "Approve" ? "VALID (APPROVED)" : expected === "Query_or_Review" ? "VALID · NEEDS REVIEW" : "INVALID (DECLINED)";
     const validityLabel =
       expected === "Approve"
-        ? `VALID CLAIM · Auto-Approve (Rs ${formatINR(gtAdmissible)})`
+        ? `APPROVED · Valid Claim (Rs ${formatINR(gtAdmissible)})`
         : expected === "Query_or_Review"
         ? `VALID WITH REVIEW / DEDUCTION (Est. Rs ${formatINR(gtAdmissible)})`
-        : "INVALID / EXCLUDED CLAIM (DENY · Rs 0)";
+        : "DECLINED · Invalid / Excluded Claim (Rs 0)";
 
     const gt = {
       expected_code: expected,
@@ -675,7 +678,7 @@
             <div class="flex items-center justify-between flex-wrap gap-2">
               <h3 class="text-lg font-bold text-slate-900">Random Forest · Parallel Tree Voting</h3>
               <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">
-                Tally: ${ml.vote_tally.Approve} Approve · ${ml.vote_tally.Query_or_Review} Review · ${ml.vote_tally.Deny} Deny
+                Tally: ${ml.vote_tally.Approve} Approved · ${ml.vote_tally.Query_or_Review} Review · ${ml.vote_tally.Deny} Declined
               </span>
             </div>
             <p class="text-[15px] text-slate-600">12 independent trees inspect ${esc(drv.hospital)} (Claim ${drv.si_pct}% of SI, ${esc(drv.room_txt)}, ${drv.prior_90d} prior) simultaneously.</p>
@@ -737,8 +740,8 @@
           { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, colorscale: [[0, "#DBEAFE"], [0.5, "#F8FAFC"], [1, "#FEE2E2"]], opacity: 0.9, showscale: false, hoverinfo: "skip", contours: { coloring: "heatmap", showlines: false } },
           { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, showscale: false, hoverinfo: "skip", contours: { coloring: "none", start: 35, end: 65, size: 30 }, line: { color: "#64748B", width: 1.2, dash: "dot" }, name: "SVM Margin" },
           { type: "contour", x: surf.x_pct, y: surf.y_room_pct, z: surf.z_risk, showscale: false, hoverinfo: "skip", contours: { coloring: "none", start: 50, end: 50, size: 10 }, line: { color: "#1E3A8A", width: 2.5 }, name: "RBF Boundary" },
-          { type: "scatter", mode: "markers", name: "Clean Claims", x: surf.sample_clean_x, y: surf.sample_clean_y, marker: { color: "#059669", size: 7 } },
-          { type: "scatter", mode: "markers", name: "Risk / Review", x: surf.sample_risk_x, y: surf.sample_risk_y, marker: { color: "#DC2626", size: 7, symbol: "x" } },
+          { type: "scatter", mode: "markers", name: "Approved (Clean)", x: surf.sample_clean_x, y: surf.sample_clean_y, marker: { color: "#059669", size: 7 } },
+          { type: "scatter", mode: "markers", name: "Declined / Review", x: surf.sample_risk_x, y: surf.sample_risk_y, marker: { color: "#DC2626", size: 7, symbol: "x" } },
           { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_y], text: ["THIS CLAIM"], textposition: starPosSvm, marker: { color: "#F59E0B", size: 16, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
         ],
         { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 54, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim Amount (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Room Rent (% of Policy Cap)", range: [-6, 172], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } } },
@@ -751,12 +754,12 @@
         Plotly.newPlot(
           "gdPlot",
           [
-            { type: "scatter", mode: "markers", name: "Approve", x: gd.x_clean_x, y: gd.x_clean_y, marker: { color: "#059669", size: 8 } },
-            { type: "scatter", mode: "markers", name: "Flag / Deny", x: gd.x_risk_x, y: gd.x_risk_y, marker: { color: "#DC2626", size: 8, symbol: "x" } },
+            { type: "scatter", mode: "markers", name: "Approved", x: gd.x_clean_x, y: gd.x_clean_y, marker: { color: "#059669", size: 8 } },
+            { type: "scatter", mode: "markers", name: "Declined / Review", x: gd.x_risk_x, y: gd.x_risk_y, marker: { color: "#DC2626", size: 8, symbol: "x" } },
             { type: "scatter", mode: "lines", name: "Linear Boundary", x: gd.x0_line, y: gd.x1_line, line: { color: "#2563EB", width: 3 } },
             { type: "scatter", mode: "markers+text", name: "THIS CLAIM", x: [ml.claim_x], y: [ml.claim_prior], text: ["THIS CLAIM"], textposition: starPosGd, marker: { color: "#F59E0B", size: 15, symbol: "star", line: { color: "#0F172A", width: 1.5 } } },
           ],
-          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } }, annotations: [{ x: 15, y: 1.45, text: "← Approve Zone", showarrow: false, font: { size: 10, color: "#047857" } }, { x: 82, y: 4.25, text: "Flag / Review Zone →", showarrow: false, font: { size: 10, color: "#B91C1C" } }] },
+          { paper_bgcolor: "#FFFFFF", plot_bgcolor: "#F8FAFC", font: { color: "#0F172A" }, margin: { l: 50, r: 20, t: 58, b: 46 }, xaxis: { title: "Claim (% of Sum Insured)", range: [0, 100], gridcolor: "#E2E8F0" }, yaxis: { title: "Prior Claims (90d)", range: [-0.3, 4.5], gridcolor: "#E2E8F0" }, legend: { orientation: "h", y: 1.04, yanchor: "bottom", x: 0.5, xanchor: "center", font: { size: 10.5 } }, annotations: [{ x: 15, y: 1.45, text: "← Approved Zone", showarrow: false, font: { size: 10, color: "#047857" } }, { x: 81, y: 4.25, text: "Declined / Review Zone →", showarrow: false, font: { size: 10, color: "#B91C1C" } }] },
           { responsive: true, displayModeBar: false }
         );
       };

@@ -25,7 +25,7 @@ from sklearn.svm import SVC
 
 
 def decision_word(decision: str) -> str:
-    return "Review" if decision == "Query_or_Review" else decision
+    return {"Approve": "Approved", "Deny": "Declined", "Query_or_Review": "Review"}.get(decision, decision)
 
 
 def classify_vs_ground_truth(pred: str, expected: str) -> dict[str, str]:
@@ -228,7 +228,7 @@ def _generate_training_corpus(n_samples: int = 750, seed: int = 42) -> pd.DataFr
             is_daycare = rng.random() < 0.22
             claimed = float(rng.uniform(0.06, 0.35) * sum_insured)
             room_rent = 0.0 if is_daycare else float(rng.uniform(0.6, 0.98) * room_limit)
-            los = 1 if is_daycare else int(rng.integers(2, 6))
+            los = 1 if is_daycare else int(rng.integers(2, 11))
             prior_90d = 0
             missing = 0
             ped_active = 0
@@ -346,15 +346,15 @@ class ClaimsAIEngine:
 
         # 2D SVM surface for visual boundary contour (Claim/SI ratio vs Room Rent/Cap ratio — both continuous!)
         rng_2d = np.random.default_rng(11)
-        clean_2d = np.column_stack([rng_2d.uniform(0.05, 0.38, 45), rng_2d.uniform(0.0, 0.94, 45)])
-        risk_room_2d = np.column_stack([rng_2d.uniform(0.12, 0.88, 30), rng_2d.uniform(1.08, 1.65, 30)])
-        risk_high_2d = np.column_stack([rng_2d.uniform(0.46, 0.94, 25), rng_2d.uniform(0.20, 1.35, 25)])
+        clean_2d = np.column_stack([rng_2d.uniform(0.05, 0.475, 54), rng_2d.uniform(0.0, 0.99, 54)])
+        risk_room_2d = np.column_stack([rng_2d.uniform(0.10, 0.90, 32), rng_2d.uniform(1.06, 1.65, 32)])
+        risk_high_2d = np.column_stack([rng_2d.uniform(0.51, 0.94, 28), rng_2d.uniform(0.05, 1.40, 28)])
         x_2d_raw = np.vstack([clean_2d, risk_room_2d, risk_high_2d])
         y_2d = np.array([0] * len(clean_2d) + [1] * (len(risk_room_2d) + len(risk_high_2d)))
 
         self.svm_2d_scaler = StandardScaler()
         x_2d = self.svm_2d_scaler.fit_transform(x_2d_raw)
-        self.svm_2d = SVC(kernel="rbf", probability=True, C=3.0, gamma=1.4, random_state=42)
+        self.svm_2d = SVC(kernel="rbf", probability=True, C=3.5, gamma=1.4, random_state=42)
         self.svm_2d.fit(x_2d, y_2d)
         self.df_train_2d = pd.DataFrame({
             "claim_to_si_ratio": x_2d_raw[:, 0],
@@ -1316,14 +1316,14 @@ class ClaimsAIEngine:
             admissible = 0
 
         if expected == "Approve":
-            validity = f"VALID CLAIM · Auto-Approve (Rs {format_inr(admissible)})"
-            short_truth = "VALID (APPROVE)"
+            validity = f"APPROVED · Valid Claim (Rs {format_inr(admissible)})"
+            short_truth = "VALID (APPROVED)"
         elif expected == "Query_or_Review":
             validity = f"VALID WITH REVIEW / DEDUCTION (Est. Rs {format_inr(admissible)})"
             short_truth = "VALID · NEEDS REVIEW"
         else:
-            validity = "INVALID / EXCLUDED CLAIM (DENY · Rs 0)"
-            short_truth = "INVALID (DENY)"
+            validity = "DECLINED · Invalid / Excluded Claim (Rs 0)"
+            short_truth = "INVALID (DECLINED)"
 
         # Specific clinical/policy explanation for participants
         if nlp["is_adversarial_deepfake"]:
@@ -1435,9 +1435,9 @@ class ClaimsAIEngine:
 
         # Plain-English "What the model actually says"
         if model_pred == "Approve":
-            model_says = f"APPROVE full {amt_str} (Straight-Through Settlement)"
+            model_says = f"APPROVED · full {amt_str} (Straight-Through Settlement)"
         elif model_pred == "Deny":
-            model_says = f"DENY / REPUDIATE {amt_str} (Pay Rs 0)"
+            model_says = f"DECLINED · {amt_str} (Pay Rs 0)"
         else:
             if kind in ("genai", "gen6") and admissible < claim.claimed_amount_inr:
                 model_says = f"REVIEW / HITL · Est. Admissible Rs {format_inr(admissible)} (of {amt_str})"
@@ -1871,8 +1871,8 @@ def compute_gradient_descent_demo(epoch: int) -> dict[str, Any]:
 
     # Poor initial weights (before learning) that visibly rotate into diagonal separator
     w = np.array([-0.9, 0.25])
-    b = 0.60
-    lr = 0.60
+    b = 0.72
+    lr = 0.65
     losses = []
 
     for step in range(epoch + 1):
